@@ -1,0 +1,11 @@
+== I1: I1: Example 5 line, blocks on block trains, cells (two slots per day); 68 columns, 71 rows {'f': 15, 'min': 6, 'handle': 1, 'link': 1, 'cell': 24, 'sv': 6, 'tf': 18}
+  z_LP 681471.4286  z_IP 709400.0  L(mu) 681471.4286  rho* 27928.5714  seq [('blocking_first', 709400.0), ('timetable_first', 756200.0)]
+  stages flows, yards, trains (build order) [2, 12, 216, 432, 2592, 5184, 41472, 165888, 331776, 995328, None]
+  stages trains, yards, flows [3, 9, 27, 81, 243, 729, 5832, 23328, 46656, 93312, 559872, None]
+  stages by yard: yard, its flows, its trains [8, 16, 96, 1728, 5184, 15552, 46656, 186624, 373248, None]
+   0.0 rho*: cumdp None | joint_min 681471 TIMED OUT | grouped 681471.4285714285 | miqp 681471.4285714284 | partial 681471.4285714285
+   0.1 rho*: cumdp None | joint_min 703814 TIMED OUT | grouped 684264.2857142857 | miqp 684264.2857142857 | partial 682357.1428571428
+  0.25 rho*: cumdp None | joint_min 733139 TIMED OUT | grouped 688453.5714285714 | miqp 688453.5714285714 | partial 688453.5714285715
+   0.5 rho*: cumdp None | joint_min 740121 TIMED OUT | grouped 695435.7142857143 | miqp 695435.7142857142 | partial 695435.7142857143
+   1.0 rho*: cumdp None | joint_min 709400 TIMED OUT | grouped 709400.0 | miqp 709400.0 | partial 709400.0
+  1.01 rho*: cumdp None | joint_min 709400 TIMED OUT | grouped 709400.0 | miqp 709400.0 | partial 709400.0

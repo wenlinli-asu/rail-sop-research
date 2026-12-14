@@ -1,0 +1,982 @@
+{
+ "I2": {
+  "order": [
+   "block A",
+   "block B",
+   "section s"
+  ],
+  "mu": {
+   "R2:s": 3.0
+  },
+  "rho_star_paper": 0.25,
+  "stages": [
+   {
+    "subunit": "block A",
+    "states": 2,
+    "table": [
+     {
+      "state": {
+       "R2:s": 0.0
+      },
+      "cost": 48.0,
+      "plan": [
+       "A:alt"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 16.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main"
+      ]
+     }
+    ]
+   },
+   {
+    "subunit": "block B",
+    "states": 4,
+    "table": [
+     {
+      "state": {
+       "R2:s": 0.0
+      },
+      "cost": 84.0,
+      "plan": [
+       "A:alt",
+       "B:alt"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 12.0
+      },
+      "cost": 48.0,
+      "plan": [
+       "A:alt",
+       "B:main"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 16.0
+      },
+      "cost": 36.0,
+      "plan": [
+       "A:main",
+       "B:alt"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 28.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main"
+      ]
+     }
+    ]
+   },
+   {
+    "subunit": "section s",
+    "states": 57,
+    "table": [
+     {
+      "state": {
+       "R2:s": -28.0
+      },
+      "cost": 210.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=28"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -27.0
+      },
+      "cost": 198.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=27"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -26.0
+      },
+      "cost": 188.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=26"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -25.0
+      },
+      "cost": 177.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=25"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -24.0
+      },
+      "cost": 168.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=24"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -23.0
+      },
+      "cost": 158.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=23"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -22.0
+      },
+      "cost": 150.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=22"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -21.0
+      },
+      "cost": 141.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=21"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -20.0
+      },
+      "cost": 134.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=20"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -19.0
+      },
+      "cost": 126.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=19"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -18.0
+      },
+      "cost": 120.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=18"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -17.0
+      },
+      "cost": 113.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=17"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -16.0
+      },
+      "cost": 108.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=16"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -15.0
+      },
+      "cost": 102.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=15"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -14.0
+      },
+      "cost": 98.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=14"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -13.0
+      },
+      "cost": 93.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=13"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -12.0
+      },
+      "cost": 90.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=12"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -11.0
+      },
+      "cost": 86.75,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=11"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -10.0
+      },
+      "cost": 84.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=10"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -9.0
+      },
+      "cost": 84.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=9"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -8.0
+      },
+      "cost": 84.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=8"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -7.0
+      },
+      "cost": 84.0,
+      "plan": [
+       "A:alt",
+       "B:alt",
+       "s:N=7"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -6.0
+      },
+      "cost": 84.0,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=18"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -5.0
+      },
+      "cost": 77.75,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=17"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -4.0
+      },
+      "cost": 72.0,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=16"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -3.0
+      },
+      "cost": 66.75,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=15"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -2.0
+      },
+      "cost": 62.0,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=14"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": -1.0
+      },
+      "cost": 57.75,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=13"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 0.0
+      },
+      "cost": 54.0,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=12"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 1.0
+      },
+      "cost": 50.75,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=11"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 2.0
+      },
+      "cost": 48.0,
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=10"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 3.0
+      },
+      "cost": 45.75,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=13"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 4.0
+      },
+      "cost": 42.0,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=12"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 5.0
+      },
+      "cost": 38.75,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=11"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 6.0
+      },
+      "cost": 36.0,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=10"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 7.0
+      },
+      "cost": 36.0,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=9"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 8.0
+      },
+      "cost": 36.0,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=8"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 9.0
+      },
+      "cost": 36.0,
+      "plan": [
+       "A:main",
+       "B:alt",
+       "s:N=7"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 10.0
+      },
+      "cost": 36.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=18"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 11.0
+      },
+      "cost": 29.75,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=17"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 12.0
+      },
+      "cost": 24.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=16"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 13.0
+      },
+      "cost": 18.75,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=15"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 14.0
+      },
+      "cost": 14.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=14"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 15.0
+      },
+      "cost": 9.75,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=13"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 16.0
+      },
+      "cost": 6.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=12"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 17.0
+      },
+      "cost": 2.75,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=11"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 18.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=10"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 19.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=9"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 20.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=8"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 21.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=7"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 22.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=6"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 23.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=5"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 24.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=4"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 25.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=3"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 26.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=2"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 27.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=1"
+      ]
+     },
+     {
+      "state": {
+       "R2:s": 28.0
+      },
+      "cost": 0.0,
+      "plan": [
+       "A:main",
+       "B:main",
+       "s:N=0"
+      ]
+     }
+    ]
+   }
+  ],
+  "upstream_stage_counts": [
+   2,
+   4,
+   57
+  ],
+  "final": {
+   "0.5": {
+    "z_AU": 53.875,
+    "upstream_cumulative_dp": 53.875,
+    "minimizing_states": [
+     {
+      "state": {
+       "R2:s": 1.0
+      },
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=11"
+      ],
+      "cost": 50.75
+     }
+    ]
+   },
+   "1.0": {
+    "z_AU": 54.0,
+    "upstream_cumulative_dp": 54.0,
+    "minimizing_states": [
+     {
+      "state": {
+       "R2:s": 0.0
+      },
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=12"
+      ],
+      "cost": 54.0
+     },
+     {
+      "state": {
+       "R2:s": 1.0
+      },
+      "plan": [
+       "A:alt",
+       "B:main",
+       "s:N=11"
+      ],
+      "cost": 50.75
+     }
+    ]
+   }
+  }
+ },
+ "I1_grouped": {
+  "groups": [
+   [
+    "yard a",
+    "kab",
+    "kac",
+    "kad",
+    "train ab",
+    "train ac",
+    "train ad"
+   ],
+   [
+    "yard b",
+    "kbc",
+    "kbd",
+    "train bc",
+    "train bd"
+   ],
+   [
+    "yard c",
+    "kcd",
+    "train cd"
+   ]
+  ],
+  "cross_rows": [
+   "f:ac:bc",
+   "f:ad:bc",
+   "min:bc",
+   "f:ad:bd",
+   "min:bd",
+   "f:ad:cd",
+   "f:bd:cd",
+   "min:cd",
+   "link:bc",
+   "cell:bc@03",
+   "cell:bc@04",
+   "cell:bc@15",
+   "cell:bc@16",
+   "cell:cd@08",
+   "cell:cd@20",
+   "tf:ac:bc@00",
+   "tf:ac:bc@12",
+   "tf:ad:bc@00",
+   "tf:ad:bc@12",
+   "tf:ad:bd@00",
+   "tf:ad:bd@12",
+   "tf:ad:cd@00",
+   "tf:ad:cd@12",
+   "tf:bd:cd@00",
+   "tf:bd:cd@12"
+  ],
+  "rho_star_paper": 27928.57142857148,
+  "groups_detail": [
+   {
+    "group": [
+     "yard a",
+     "kab",
+     "kac",
+     "kad",
+     "train ab",
+     "train ac",
+     "train ad"
+    ],
+    "rows_touched": 53,
+    "rows_settled_inside": [
+     "f:ab:ab",
+     "f:ac:ab",
+     "f:ad:ab",
+     "min:ab",
+     "f:ac:ac",
+     "f:ad:ac",
+     "min:ac",
+     "f:ad:ad",
+     "min:ad",
+     "handle:b",
+     "cell:ab@00",
+     "cell:ab@01",
+     "cell:ab@02",
+     "cell:ab@12",
+     "cell:ab@13",
+     "cell:ab@14",
+     "cell:bc@05",
+     "cell:bc@06",
+     "cell:bc@07",
+     "cell:bc@17",
+     "cell:bc@18",
+     "cell:bc@19",
+     "sv:ab",
+     "sv:ac",
+     "sv:ad",
+     "tf:ac:ab@00",
+     "tf:ac:ab@12",
+     "tf:ad:ab@00",
+     "tf:ad:ab@12",
+     "tf:ad:ac@00",
+     "tf:ad:ac@12"
+    ],
+    "inner_states_per_subunit": [
+     {
+      "subunit": "yard a",
+      "states": 8
+     },
+     {
+      "subunit": "kab",
+      "states": 16
+     },
+     {
+      "subunit": "kac",
+      "states": 96
+     },
+     {
+      "subunit": "kad",
+      "states": 1728
+     },
+     {
+      "subunit": "train ab",
+      "states": 5184
+     },
+     {
+      "subunit": "train ac",
+      "states": 15552
+     },
+     {
+      "subunit": "train ad",
+      "states": 46656
+     }
+    ],
+    "menu_size": 360,
+    "outer_states_after_group": 360
+   },
+   {
+    "group": [
+     "yard b",
+     "kbc",
+     "kbd",
+     "train bc",
+     "train bd"
+    ],
+    "rows_touched": 35,
+    "rows_settled_inside": [
+     "f:bc:bc",
+     "f:bd:bc",
+     "f:bd:bd",
+     "cell:bc@00",
+     "cell:bc@01",
+     "cell:bc@02",
+     "cell:bc@12",
+     "cell:bc@13",
+     "cell:bc@14",
+     "sv:bc",
+     "sv:bd",
+     "tf:bd:bc@00",
+     "tf:bd:bc@12"
+    ],
+    "inner_states_per_subunit": [
+     {
+      "subunit": "yard b",
+      "states": 4
+     },
+     {
+      "subunit": "kbc",
+      "states": 8
+     },
+     {
+      "subunit": "kbd",
+      "states": 48
+     },
+     {
+      "subunit": "train bc",
+      "states": 144
+     },
+     {
+      "subunit": "train bd",
+      "states": 432
+     }
+    ],
+    "menu_size": 288,
+    "outer_states_after_group": 101952
+   },
+   {
+    "group": [
+     "yard c",
+     "kcd",
+     "train cd"
+    ],
+    "rows_touched": 9,
+    "rows_settled_inside": [
+     "f:cd:cd",
+     "sv:cd"
+    ],
+    "inner_states_per_subunit": [
+     {
+      "subunit": "yard c",
+      "states": 2
+     },
+     {
+      "subunit": "kcd",
+      "states": 4
+     },
+     {
+      "subunit": "train cd",
+      "states": 12
+     }
+    ],
+    "menu_size": 12,
+    "outer_states_after_group": 1192608
+   }
+  ],
+  "z_AU_at_rho_star": 709400.0,
+  "e2_lib_grouped_dp": 709400.0,
+  "secs": 69.92246913909912
+ }
+}

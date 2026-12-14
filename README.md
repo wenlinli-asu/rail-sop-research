@@ -7,7 +7,80 @@ submodules.
 | Release | Experiment | Status |
 |---|---|---|
 | `v0.1.0-milestone1` | E0 reproduction of Prof. Zhou's examples; **E1 Train Timetabling** | done |
-| `v0.2.0-milestone2` | **E2 Rail Blocking** (Example 5, public part; see [E2](#e2-rail-blocking-milestone-2)) | done (this release) |
+| `v0.2.0-milestone2` | **E2 Rail Blocking** (Example 5; see [E2](#e2-rail-blocking-milestone-2)) | done |
+| `v0.3.0-milestone3` | **E3 Integrated Blocking and Timetabling** (see [E3](#e3-integrated-blocking-and-timetabling-milestone-3)) | done (this release) |
+
+## The research logic in one page
+
+**One formulation for three problems (DEGH, manuscript eq. 4.1).** The full write-up, with the notation, the joint-state DP, every implemented row, the code-vs-formulation discrepancies and the gap to the integrated target model, is [`docs/unified_degh_formulation.md`](docs/unified_degh_formulation.md).
+- **D:** every subunit (a train, a car flow, a yard, a block train, a bottleneck section) picks one column from its own set.
+- **E, G, H:** the coupled rows Σ_j a_ij x_j (=, ≤) b_i are the only links between subunits.
+- **SOP** prices those rows with μ (from the LP) plus a quadratic penalty: z_AU(μ, ρ) = min c'x + Σ_i [μ_i r_i + ρ_paper r_i²].
+- In code ρ_code = 2ρ_paper, and r is the row residual with the best integer slack.
+- The bound is valid for every ρ and reaches z_IP at ρ* = (z_IP − L(μ))/δ².
+
+| | E1 Train Timetabling | E2 Rail Blocking | E3 Integrated Blocking and Timetabling |
+|---|---|---|---|
+| Subunits (D) | trains: one chain schedule each | car flows (block chains), yards (formation plans) | flows (timed chains), yards, block trains (slot or not run); I2: two blocks and one section |
+| E rows | none | none | I2: request row **R2** (blocks ↔ section) |
+| G rows | none | forcing f (flow ↔ yard), minimum volume | as E2, plus **sv** (yard ↔ train) and **tf** (flow ↔ train time) |
+| H rows | cell-minute capacity (train ↔ train) | handling, segment capacity | as E2, plus **cell** (train ↔ train) |
+| Benchmarks | case04, case04g, case04o, case04og (2 trains, 3 cells) | Example 5 ×1, ×2 (upstream blocking4) | I1: Example 5 line + block trains on cells; I2: paper §7.2 |
+
+**The cumulative joint state.** Upstream `cumulative_dp` adds one subunit at a time and keeps the vector of all coupled-row loads as its state. Each row is charged with `row_term` once, at the end.
+
+| | States per stage | Total | Note |
+|---|---|---|---|
+| E1 case04g | train A, then B | 27,379 | full DP |
+| E2 Example 5 | 2, 6, 30, 60, 180, 360, 2,880, 11,520, 23,040 | 38,079 | no state ever merges: every forcing row joins one flow and one yard, and settled rows never leave the state |
+| E3 I2 | 2, 4, 57 | 64 | full DP |
+| E3 I1 | up to 995,328 at the last stage counted; the next stage's upper estimate passed 2 million in every order tried (not run) | — | full DP killed; **exact grouped DP**: 69,894 inner + 1,294,920 outer states (rows inside a group are settled when its menu is built) |
+
+**LP / MILP / LR / SOP** (the value at 1.0ρ*; % = share of the LP gap closed):
+
+| Benchmark | z_LP | z_IP (proved by) | LR at LP duals | SOP 0.1ρ* | SOP 0.5ρ* | SOP 1.0ρ* | ρ_min/ρ* | SOP values from |
+|---|---|---|---|---|---|---|---|---|
+| E1 case04g | 30 | 31 (6 methods) | 30 | 30.1 (10%) | 30.5 (50%) | 31 (100%) | 1.0 | upstream `cumulative_dp` |
+| E2 Example 5 ×1 | 513,508.24 | 556,000 (HiGHS, CPLEX, `exact`) | 513,508.24 | 530,174.18 (39.2%) | 551,089.29 (88.4%) | 556,000 (100%) | 0.616 | upstream `cumulative_dp` |
+| E2 Example 5 ×2 | 986,842.11 | 1,194,000 | 986,842.11 | 1,162,443.42 (84.8%) | 1,194,000 (100%) | 1,194,000 | 0.166 | upstream `cumulative_dp` |
+| E3 I1 | 681,471.43 | 709,400 (HiGHS, CPLEX, `exact`) | 681,471.43 | 684,264.29 (10%) | 695,435.71 (50%) | 709,400 (100%) | 1.0 | exact grouped DP (adapted from upstream) |
+| E3 I2 | 53.75 | 54 (HiGHS, CPLEX, `exact`, enumeration) | 53.75 | 53.775 (10%) | 53.875 (50%) | 54 (100%) | 1.0 | upstream `cumulative_dp` |
+
+- **Independent check:** CPLEX MIQP (optional) computes the same z_AU and agrees at every point. It is not part of SOP.
+- **Classical LR:** with a subgradient method it stays at or below z_LP.
+
+**Gap-closing curves.**
+
+| E1 | E2 | E3 |
+|---|---|---|
+| ![](results/figures/e1_gap_closing.png) | ![](experiments/E2_blocking/logs/fig_gap_closing.png) | ![](results/figures/e3_gap_closing.png) |
+
+**Integration benefit is not SOP gap closing.**
+
+| | Best sequential | Integrated optimum | Integration benefit | LP gap closed by SOP at ρ* |
+|---|---|---|---|---|
+| E3 I1 | 709,400 (blocking first) | 709,400 | 0% | 100% |
+| E3 I2 | 84 (timetable first) | 54 | 30/84 = 35.71% | 100% |
+
+**Two certificates, kept separate.**
+
+| | LB = UB optimality proof | All augmented minimizers have r = 0 |
+|---|---|---|
+| E1 case04g | from 1.0ρ* | from 1.01ρ* (an infeasible plan ties at ρ*) |
+| E2 Example 5 ×1, ×2 | from ρ_min (0.616ρ*, 0.166ρ*) | already at 1.0ρ* (a single minimizer, feasible) |
+| E3 I1, I2 | from 1.0ρ* | from 1.01ρ* (infeasible plans tie at ρ*) |
+
+**Runtime and states** (what each method needed; no speed claim is made):
+- E1 `cumulative_dp`: 1.5 s.
+- E2 `cumulative_dp`: 0.7 s per point.
+- E3 I1: 34 s and 1.49 GB per point (grouped DP), against about 1 s for the MILP.
+- E3 I2: instant.
+
+**Limitations, in short.**
+- The instances are small.
+- The full cumulative-state DP does not scale: settled rows never leave the state. A frontier-based DP is proposed in [`docs/research_notes.md`](docs/research_notes.md) and not yet implemented.
+- E3 uses simplified block trains: one train per block, two daily slots, no stops en route.
+- No claim of computational superiority is made.
 
 ## Research questions (Milestone 1)
 
@@ -155,6 +228,48 @@ Full report: [`docs/milestone2_report.md`](docs/milestone2_report.md). Code and 
 
 ![E2 gap closing](experiments/E2_blocking/logs/fig_gap_closing.png)
 
+## E3: Integrated Blocking and Timetabling (Milestone 3)
+
+Full report: [`docs/milestone3_report.md`](docs/milestone3_report.md). Chinese working notes: `docs/说明_milestone3.md`. Code: `adapters/integrated.py`, `experiments/E3_integrated/`.
+
+**Benchmarks.**
+- **I1:** the Example 5 line a–b–c–d with block trains on single-track cells.
+  - The blocking layer is upstream `blocking4` unchanged.
+  - Train parameters are the Lecture 3 GAMS values.
+  - 68 columns, 71 coupled rows.
+- **I2:** the paper's §7.2 example: two blocks at one bottleneck, with the section's report W(N). The four plans cost 84 / 60 / 54 / 126, as in Table 9.
+
+**Cross-layer linking rows** (the paper's rows in DEGH form):
+
+| Row | Form | Couples |
+|---|---|---|
+| sv:b (block service, rows 11/16) | Σ_{S∋b} y_S − Σ_σ z_{b,σ} ≤ 0 | yard (blocking) ↔ train (service) |
+| tf:k:b@σ (connection timing, rows 28/29) | x_{k, chain timed at σ} − z_{b,σ} ≤ 0 | flow ↔ train departure time |
+| cell:g@t (row 26b, Q^sec = 1) | Σ trains on section g in hour t ≤ 1 | train ↔ train (timetable) |
+| R2:s (request row, I2) | 16 y_A + 12 y_B − N = 0 | blocks (service) ↔ section (timetable) |
+
+**Which rows create the gap.**
+- **I1:** the forcing and minimum-volume rows together with the served rows **sv**, each priced at exactly its train's cost. The cell and tf rows carry no LP price.
+- **I2:** the request row **R2** alone, with μ = Δ = 3.
+
+**Joint-state transitions.**
+- **I2, full DP** (order: A, B, section; the state is the load of R2):
+  - after A: {0, 16};
+  - after B: {0, 12, 16, 28};
+  - after the section: 57 states, from −28 to 28.
+  - At ρ* the minimum, 54, is reached both at R2 = 0 (the optimum) and at R2 = 1 (the infeasible N = 11).
+- **I1, grouped DP:** the outer states after each yard group are 360, 101,952 and 1,192,608.
+  - 46 of the 71 rows are settled inside their group.
+  - The state along the optimum is drawn in `results/figures/e3_joint_state_I1.png`.
+
+**The I1 integrated optimum, blocks on trains:**
+
+![I1 time-space](results/figures/e3_time_space_I1.png)
+
+**Labels.**
+- I1 SOP values come from the exact grouped DP, not from the full `cumulative_dp` (which does not finish) and not from `joint_min` (which timed out: NOT a bound).
+- Upstream `one_at_a_time` is reported as a *block-coordinate augmented optimization heuristic*, not ADMM. The paper's §6 ADMM has no runnable code.
+
 ## E0: reproduction of Prof. Zhou's examples
 
 `experiments/E0_reproduction/run_e0.py` runs the upstream examples through the unchanged upstream core:
@@ -190,6 +305,8 @@ The VRPTW tools are compiled from the submodule's C++ sources into `experiments/
 | E2: Example 5 ×1, ×2, every method | `python experiments/E2_blocking/run_e2.py` | standalone; CPLEX rows optional | see below |
 | E2: ρ_min, minimizer census, formulation study | `run_e2_rhomin.py`, `run_e2_minimizers.py`, `run_e2_relax.py`, `run_e2_samerho.py` | standalone | see below |
 | E2: tables and figures | `make_report.py`, `plot_e2.py`, `condense.py` | standalone (matplotlib) | see below |
+| E3: I2, I1 every method | `python experiments/E3_integrated/run_e3.py I2 I1` (I1 about 80 min) then `run_e3.py --rho-min-only I1` | standalone; CPLEX rows and the I1 minimizer census optional | see below |
+| E3: joint-state transitions; CSV, tables, figures | `run_e3_states.py`, `make_e3.py` | standalone (matplotlib) | see below |
 | Old prototype LR (24.66), old joint order DP | set `RAIL_LEGACY_IDP=/path/to/prototype/idp` before E1 / A4 | **legacy: not reproducible from this repository** | skipped cleanly (rows say "skipped: legacy code absent") |
 
 "Passed" means the command exited 0 in a fresh clone (`git clone` + `git submodule update --init`, new venv with `requirements.txt`, no CPLEX, no legacy code) and its numbers equal the committed logs.
@@ -220,6 +337,11 @@ python experiments/E2_blocking/run_e2_relax.py
 python experiments/E2_blocking/run_e2_samerho.py
 python experiments/E2_blocking/make_report.py
 python experiments/E2_blocking/plot_e2.py
+python experiments/E3_integrated/run_e3.py I2
+python experiments/E3_integrated/run_e3.py I1             # about 80 min (time caps of joint_min / exact / full DP)
+python experiments/E3_integrated/run_e3.py --rho-min-only I1
+python experiments/E3_integrated/run_e3_states.py
+python experiments/E3_integrated/make_e3.py
 ```
 
 Runners overwrite their own files under `experiments/*/logs/` and `results/`. The default solver is HiGHS (`highspy`, and `scipy.optimize.linprog` inside the upstream core); CPLEX is used only if `CPLEX_BIN` is set. Gurobi is not used.
@@ -239,7 +361,8 @@ rail-sop-research/
 │   └── sop-vrptw-routeopt/          submodule @ e427665 (Prof. Zhou, C++ VRPTW, GPL-3.0)
 ├── adapters/
 │   ├── instance.py                  JSON instance reader (new)
-│   └── timetabling.py               cell timetabling -> upstream Column / Problem (new)
+│   ├── timetabling.py               cell timetabling -> upstream Column / Problem (new)
+│   └── integrated.py                E3: I1 (blocking4 + block trains + cells), I2 (paper Section 7.2) (new)
 ├── benchmarks/timetabling/
 │   ├── README.md                    provenance
 │   └── case04_two_trains_three_resources.json
@@ -259,26 +382,46 @@ rail-sop-research/
 │   │   ├── explain_case04g.py       LP solution, priced rows, penalty mechanism
 │   │   ├── make_results.py          results/*.csv and figures
 │   │   └── logs/                    raw logs (small)
-│   └── E2_blocking/
-│       ├── e2_lib.py                grouped / merged-state DP (adapted from upstream scripts), stage counts, MIQP check
-│       ├── run_e2.py                Example 5 x1, x2: every method
-│       ├── run_e2_rhomin.py         rho_min bisection
-│       ├── run_e2_minimizers.py     every augmented minimizer at 1.0 / 1.01 rho*
-│       ├── run_e2_relax.py, run_e2_samerho.py   formulation study
-│       ├── make_report.py, plot_e2.py, condense.py
-│       └── logs/                    json, csv, md tables, figures
+│   ├── E2_blocking/
+│   │   ├── e2_lib.py                grouped / merged-state DP (adapted from upstream scripts), stage counts, MIQP check
+│   │   ├── run_e2.py                Example 5 x1, x2: every method
+│   │   ├── run_e2_rhomin.py         rho_min bisection
+│   │   ├── run_e2_minimizers.py     every augmented minimizer at 1.0 / 1.01 rho*
+│   │   ├── run_e2_relax.py, run_e2_samerho.py   formulation study
+│   │   ├── make_report.py, plot_e2.py, condense.py
+│   │   └── logs/                    json, csv, md tables, figures
+│   └── E3_integrated/
+│       ├── run_e3.py                I1, I2: every method (LP, MILP, LR, sequential, heuristics, SOP sweep, rho_min, minimizers)
+│       ├── run_e3_states.py         joint-state transitions (I2 full DP, I1 grouped DP)
+│       ├── make_e3.py               results/e3_results.csv, e3_tables.md, figures
+│       └── logs/
 ├── results/
 │   ├── e1_results.csv               every number with its label
 │   ├── a1_full_pool.csv
-│   └── figures/                     e1_gap_closing.png, e1_space_time_case04g.png
-├── tests/test_milestone1.py, test_milestone2.py
+│   ├── e3_results.csv, e3_tables.md
+│   └── figures/                     e1_*.png, e3_gap_closing.png, e3_joint_state_I1.png, e3_time_space_I1.png, e3_I2_section.png
+├── tests/test_milestone1.py, test_milestone2.py, test_milestone3.py
 └── docs/
     ├── milestone1_report.md         English technical report (E1)
     ├── milestone2_report.md         English technical report (E2, Example 5)
-    └── 说明.md                      working notes (Chinese), sections 0-7
+    ├── milestone3_report.md         English technical report (E3)
+    ├── unified_degh_formulation.md  one DEGH formulation for E1-E3: notation, joint state, rows, discrepancies, gap to the target
+    ├── research_notes.md            next directions (frontier DP, ADMM, reduced-cost enumeration, zones)
+    ├── 说明.md                      working notes (Chinese, E1), sections 0-7
+    └── 说明_milestone3.md           working notes (Chinese, E3)
 ```
 
 ## Provenance
+
+In short:
+- **Reused unchanged:** Prof. Zhou's SOP kernel (`sop/core.py`), his Example 5 (`sop/apps/blocking4.py`) and his examples and VRPTW code, all through pinned submodules.
+- **Adapted, logic unchanged:** his Example 5 scripts `grouped_dp_ex5.py` and `agg_ex5.py`, turned into functions in `e2_lib.py`.
+- **From our earlier rail code:**
+  - the E1 cell rules (re-implemented in `adapters/timetabling.py`);
+  - one benchmark input (`case04`), copied;
+  - the `[legacy]` rows, which need the private prototype and are skipped here.
+  - Our earlier blocking code and its benchmarks are **not** in this repository.
+- **New:** everything else, i.e. the adapters, runners, checks, reports and tests.
 
 | Part | Origin |
 |---|---|
@@ -288,6 +431,8 @@ rail-sop-research/
 | `benchmarks/timetabling/case04_two_trains_three_resources.json` | **Our earlier code's benchmark input**, copied unchanged (see the README in that folder). |
 | `experiments/sop_lib.py`, `milp.py`, `E0_reproduction/*`, `E1_timetabling/*`, `tests/` | **New code** (runners, MILP checks, audits, figures). They call the upstream kernel and never reimplement it. |
 | `experiments/E2_blocking/*` | **New code.** `e2_lib.grouped_dp` and `merged_dp` are upstream `experiments/grouped_dp_ex5.py` and `agg_ex5.py` turned into functions (logic unchanged, Example 5 globals made parameters). The benchmark is upstream `sop/apps/blocking4.py`, imported unchanged. `e2_lib.load_internal()` is an optional hook for local, unpublished benchmarks and returns None in this repository. |
+| `adapters/integrated.py`, `experiments/E3_integrated/*` | **New code.** I1's blocking layer is upstream `blocking4` (imported unchanged). Train parameters are taken from the Lecture 3 GAMS data, and I2 from the paper's §7.2 (Table 9); W(N) is optionally cross-checked against the paper's Appendix A code (`PARTC_CODE`, not in this repository). The cross-layer rows sv, tf, cell and R2 are our DEGH translation of the paper's rows (11)/(16), (28)/(29), (26b) and R2. |
+| `docs/research_notes.md` | **New**: open questions; nothing implemented. |
 | `[legacy]` rows in `run_e1.py` | **Our earlier private code**, imported read-only only when `RAIL_LEGACY_IDP` is set. Not in this repository. |
 | `docs/说明.md` | Working notes in Chinese (Milestone 1 audit, sections 0-7). |
 | `docs/milestone1_report.md` | English technical report. |
@@ -298,8 +443,8 @@ rail-sop-research/
 |---|---|---|
 | `v0.1.0-milestone1` | E1 Train Timetabling + SOP | **Done** |
 | `v0.2.0-milestone2` | E2 Rail Blocking (Example 5) | **Done** |
-| `v0.3.0-milestone3` | E3 Integrated Blocking and Timetabling | Planned |
-| `v0.4.0` | Zones, grouping and state merging | Planned |
+| `v0.3.0-milestone3` | E3 Integrated Blocking and Timetabling | **Done** |
+| `v0.4.0` | Frontier-based cumulative DP (settle a row once its last subunit is placed), a real ADMM, reduced-cost enumeration, zone-based optimization ([`docs/research_notes.md`](docs/research_notes.md)) | Planned |
 
 ## Limitations
 
@@ -309,4 +454,5 @@ rail-sop-research/
 - **Joint state.** `cumulative_dp` has no state cap. Its state count grows with the product of the trains' column counts and does not depend on (μ, ρ).
 - **Legacy tier.** The 24.66 LR and the old joint order DP need our earlier private code and cannot be reproduced from this repository.
 - **E2 scale.** Example 5 has 23,040 joint plans. The cumulative-state DP keeps settled rows in its state, so it does not scale to larger blocking networks as is (report §8).
+- **E3 simplifications.** One block train per block, two departure slots per day, no stops en route, a one-day cyclic timetable. I1 has zero integration benefit; I2 is a two-block example. I1 needs the grouped DP: the full `cumulative_dp` does not finish, and `joint_min` times out.
 - **Licence.** No licence has been chosen for this repository yet. The upstream submodules keep their own licences: second-order-pricing is marked MIT / CC BY 4.0 "placeholder, to be confirmed by the author", and sop-vrptw-routeopt is GPL-3.0.

@@ -1,0 +1,150 @@
+bench,method,rho_over_rho_star,value,label,pct_gap_closed,secs,states_or_nodes,note
+I1,LP (upstream dw_lp),,681471.4285714285,valid LB,0.0,0.0022819042205810547,,
+I1,"MILP, HiGHS",,709400.0,feasible UB + optimality proof,,0.008796930313110352,1,
+I1,"MILP, CPLEX CLI (optional)",,709400.0,feasible UB + optimality proof,,0.011194944381713867,,
+I1,upstream exact (B&B),,709400.0,optimal,,295.1896319389343,21681736,
+I1,classical LR at the LP duals,,681471.4285714285,valid LB,0.0,,,
+I1,"classical LR, subgradient 300 it",,588178.4342472523,valid LB,-334.04,0.03727531433105469,,
+I1,sequential / heuristic: blocking_first,,709400.0,"feasible UB (layer 1 optimal alone, then trains and timetable for its blocks)",,,,
+I1,sequential / heuristic: timetable_first,,756200.0,"feasible UB (cheapest covering trains at earliest free slots, then layer 1 and flows)",,,,"['train ab:dep 00 arr 03', 'train bc:dep 00 arr 05', 'train cd:dep 00 arr 04']"
+I1,block-coordinate augmented optimization heuristic (upstream core.one_at_a_time) at rho*; not ADMM,,709400.0,heuristic estimate,,,,"plan feasible True, objective 709400.0"
+I1,SOP upstream cumulative_dp,0.0,,not complete,,,,state space too large (see stage_counts)
+I1,SOP upstream joint_min,0.0,681471.4285714286,NOT a bound (timed out),,300.00177693367004,250125,via B&B; returned minimizer r = 0: False
+I1,SOP grouped two-level DP,0.0,681471.4285714285,valid LB,0.0,18.76344132423401,69894,
+I1,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.0,681471.4285714284,valid LB,-0.0,0.026820659637451172,,
+I1,SOP merged state: exact (every state),0.0,,not complete,,15.483240127563477,2542904,
+I1,SOP merged state: width 2,0.0,,not complete,,10.694334983825684,1832392,
+I1,SOP merged state: width 4,0.0,,not complete,,11.04637598991394,1766411,
+I1,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.0,,not complete,,10.499253988265991,2542904,
+I1,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.0,,not complete,,18.053332090377808,2542904,
+I1,SOP merged state: merge all (one cell per stage),0.0,681471.4285714285,valid LB,0.0,0.001283884048461914,15,
+I1,"SOP partial-quadratic bound (upstream cumulative_dp, quadratic on a row subset)",0.0,681471.4285714285,valid LB (= z_AU exactly),0.0,0.00011205673217773438,16,rows with quadratic: 0
+I1,SOP upstream cumulative_dp,0.1,,not complete,,,,state space too large (see stage_counts)
+I1,SOP upstream joint_min,0.1,703814.2857142857,NOT a bound (timed out),,300.0031850337982,127422,via B&B; returned minimizer r = 0: False
+I1,SOP grouped two-level DP,0.1,684264.2857142857,valid LB,10.0,33.16484308242798,69894,
+I1,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.1,684264.2857142857,valid LB,10.0,0.04644584655761719,,
+I1,SOP merged state: exact (every state),0.1,,not complete,,15.738343000411987,2542904,
+I1,SOP merged state: width 2,0.1,,not complete,,10.808050870895386,1832392,
+I1,SOP merged state: width 4,0.1,,not complete,,11.100750207901001,1766411,
+I1,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.1,,not complete,,10.556471109390259,2542904,
+I1,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.1,,not complete,,18.094308137893677,2542904,
+I1,SOP merged state: merge all (one cell per stage),0.1,681471.4285714285,valid LB,0.0,0.0016520023345947266,15,
+I1,"SOP partial-quadratic bound (upstream cumulative_dp, quadratic on a row subset)",0.1,682357.1428571428,valid LB,3.17,47.19544982910156,2158336,rows with quadratic: 20
+I1,SOP upstream cumulative_dp,0.25,,not complete,,,,state space too large (see stage_counts)
+I1,SOP upstream joint_min,0.25,733139.2857142858,NOT a bound (timed out),,300.0033051967621,135623,via B&B; returned minimizer r = 0: False
+I1,SOP grouped two-level DP,0.25,688453.5714285714,valid LB,25.0,32.90044903755188,69894,
+I1,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.25,688453.5714285714,valid LB,25.0,0.04722785949707031,,
+I1,SOP merged state: exact (every state),0.25,,not complete,,15.583873987197876,2542904,
+I1,SOP merged state: width 2,0.25,,not complete,,11.248965740203857,1832392,
+I1,SOP merged state: width 4,0.25,,not complete,,10.973075151443481,1766411,
+I1,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.25,,not complete,,10.638258218765259,2542904,
+I1,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.25,,not complete,,18.072834014892578,2542904,
+I1,SOP merged state: merge all (one cell per stage),0.25,681471.4285714285,valid LB,0.0,0.0015900135040283203,15,
+I1,"SOP partial-quadratic bound (upstream cumulative_dp, quadratic on a row subset)",0.25,688453.5714285715,valid LB (= z_AU exactly),25.0,19.087751626968384,645954,rows with quadratic: 19
+I1,SOP upstream cumulative_dp,0.5,,not complete,,,,state space too large (see stage_counts)
+I1,SOP upstream joint_min,0.5,740121.4285714286,NOT a bound (timed out),,300.0030310153961,172401,via B&B; returned minimizer r = 0: False
+I1,SOP grouped two-level DP,0.5,695435.7142857143,valid LB,50.0,33.30744981765747,69894,
+I1,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.5,695435.7142857142,valid LB,50.0,0.04338192939758301,,
+I1,SOP merged state: exact (every state),0.5,,not complete,,15.96852993965149,2542904,
+I1,SOP merged state: width 2,0.5,,not complete,,11.075159788131714,1832392,
+I1,SOP merged state: width 4,0.5,,not complete,,11.122963905334473,1766411,
+I1,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.5,,not complete,,10.562520742416382,2542904,
+I1,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.5,,not complete,,18.095595836639404,2542904,
+I1,SOP merged state: merge all (one cell per stage),0.5,681471.4285714285,valid LB,0.0,0.0017747879028320312,15,
+I1,"SOP partial-quadratic bound (upstream cumulative_dp, quadratic on a row subset)",0.5,695435.7142857143,valid LB (= z_AU exactly),50.0,197.56684160232544,4083505,rows with quadratic: 22
+I1,SOP upstream cumulative_dp,1.0,,not complete,,,,state space too large (see stage_counts)
+I1,SOP upstream joint_min,1.0,709400.0,NOT a bound (timed out),,300.00567603111267,197421,via B&B; returned minimizer r = 0: True
+I1,SOP grouped two-level DP,1.0,709400.0,valid LB,100.0,34.65245199203491,69894,
+I1,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),1.0,709400.0,valid LB,100.0,0.043290138244628906,,
+I1,SOP merged state: exact (every state),1.0,,not complete,,19.261260747909546,2542904,
+I1,SOP merged state: width 2,1.0,,not complete,,12.62786602973938,1832392,
+I1,SOP merged state: width 4,1.0,,not complete,,14.128781080245972,1766411,
+I1,"SOP merged state: keep volume/capacity rows, merge forcing rows",1.0,,not complete,,12.623435974121094,2542904,
+I1,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",1.0,,not complete,,19.217965126037598,2542904,
+I1,SOP merged state: merge all (one cell per stage),1.0,681471.4285714285,valid LB,0.0,0.0029578208923339844,15,
+I1,"SOP partial-quadratic bound (upstream cumulative_dp, quadratic on a row subset)",1.0,709400.0,valid LB (= z_AU exactly),100.0,148.4084861278534,4683297,rows with quadratic: 22
+I1,SOP upstream cumulative_dp,1.01,,not complete,,,,state space too large (see stage_counts)
+I1,SOP upstream joint_min,1.01,709400.0,NOT a bound (timed out),,300.0055720806122,205058,via B&B; returned minimizer r = 0: True
+I1,SOP grouped two-level DP,1.01,709400.0,valid LB,100.0,34.57013988494873,69894,
+I1,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),1.01,709400.0,valid LB,100.0,0.04563498497009277,,
+I1,SOP merged state: exact (every state),1.01,,not complete,,18.45481586456299,2542904,
+I1,SOP merged state: width 2,1.01,,not complete,,12.106870889663696,1832392,
+I1,SOP merged state: width 4,1.01,,not complete,,13.430200815200806,1766411,
+I1,"SOP merged state: keep volume/capacity rows, merge forcing rows",1.01,,not complete,,12.604974031448364,2542904,
+I1,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",1.01,,not complete,,19.958608865737915,2542904,
+I1,SOP merged state: merge all (one cell per stage),1.01,681471.4285714285,valid LB,0.0,0.002897977828979492,15,
+I1,"SOP partial-quadratic bound (upstream cumulative_dp, quadratic on a row subset)",1.01,709400.0,valid LB,100.0,104.20510363578796,2191330,rows with quadratic: 24
+I1,rho_min / rho* (bisection),,0.9999752044677734,ratio,,,,grouped two-level DP (exact)
+I2,LP (upstream dw_lp),,53.75,valid LB,0.0,0.001583099365234375,,
+I2,"MILP, HiGHS",,54.0,feasible UB + optimality proof,,0.004886150360107422,1,
+I2,"MILP, CPLEX CLI (optional)",,54.0,feasible UB + optimality proof,,0.009286165237426758,,
+I2,upstream exact (B&B),,54.0,optimal,,0.0004050731658935547,37,
+I2,enumeration of every plan,,54.0,optimal,,0.00013875961303710938,116.0,
+I2,classical LR at the LP duals,,53.75,valid LB,0.0,,,
+I2,"classical LR, subgradient 300 it",,53.75,valid LB,0.0,0.00781702995300293,,
+I2,sequential / heuristic: blocking_first,,126.0,feasible UB,,,,"A main, B main (each block's cost alone)"
+I2,sequential / heuristic: timetable_first,,84.0,feasible UB,,,,"section picks N = 0 (its cost alone), both blocks forced to alt"
+I2,sequential / heuristic: price_only_both_blocks,,,"heuristic: oscillates between 11 and 00, no plan reached, no bound",,,,"['11', '00', '11', '00']"
+I2,sequential / heuristic: single_moves_from_11,,54.0,feasible UB (stops at a plan no single move improves),,,,"['11', '01']"
+I2,block-coordinate augmented optimization heuristic (upstream core.one_at_a_time) at rho*; not ADMM,,54.0,heuristic estimate,,,,"plan feasible False, objective 50.75"
+I2,SOP upstream cumulative_dp,0.0,53.75,valid LB,0.0,0.00011014938354492188,64,returned minimizer r = 0: False
+I2,SOP upstream joint_min,0.0,53.75,valid LB,0.0,0.00010991096496582031,64,via cumulative_dp; returned minimizer r = 0: False
+I2,SOP grouped two-level DP,0.0,53.75,valid LB,0.0,0.0004990100860595703,35,
+I2,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.0,53.75,valid LB,0.0,0.008461952209472656,,
+I2,SOP merged state: exact (every state),0.0,53.75,valid LB,0.0,0.0009679794311523438,63,
+I2,SOP merged state: width 2,0.0,53.75,valid LB,0.0,0.0008687973022460938,35,
+I2,SOP merged state: width 4,0.0,53.75,valid LB,0.0,0.0008361339569091797,21,
+I2,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.0,53.75,valid LB,0.0,0.0008378028869628906,63,
+I2,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.0,53.75,valid LB,0.0,0.000904083251953125,63,
+I2,SOP merged state: merge all (one cell per stage),0.0,53.75,valid LB,0.0,0.0005052089691162109,3,
+I2,SOP upstream cumulative_dp,0.1,53.775,valid LB,10.0,0.0001430511474609375,64,returned minimizer r = 0: False
+I2,SOP upstream joint_min,0.1,53.775,valid LB,10.0,0.00011706352233886719,64,via cumulative_dp; returned minimizer r = 0: False
+I2,SOP grouped two-level DP,0.1,53.775,valid LB,10.0,0.00026702880859375,35,
+I2,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.1,53.775,valid LB,10.0,0.011286020278930664,,
+I2,SOP merged state: exact (every state),0.1,53.775,valid LB,10.0,0.0009949207305908203,63,
+I2,SOP merged state: width 2,0.1,53.75,valid LB,0.0,0.0008728504180908203,35,
+I2,SOP merged state: width 4,0.1,53.75,valid LB,0.0,0.0007960796356201172,21,
+I2,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.1,53.775,valid LB,10.0,0.0007891654968261719,63,
+I2,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.1,53.775,valid LB,10.0,0.0009198188781738281,63,
+I2,SOP merged state: merge all (one cell per stage),0.1,53.75,valid LB,0.0,0.0004668235778808594,3,
+I2,SOP upstream cumulative_dp,0.25,53.8125,valid LB,25.0,0.00015115737915039062,64,returned minimizer r = 0: False
+I2,SOP upstream joint_min,0.25,53.8125,valid LB,25.0,0.00011992454528808594,64,via cumulative_dp; returned minimizer r = 0: False
+I2,SOP grouped two-level DP,0.25,53.8125,valid LB,25.0,0.00027108192443847656,35,
+I2,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.25,53.8125,valid LB,25.0,0.013870000839233398,,
+I2,SOP merged state: exact (every state),0.25,53.8125,valid LB,25.0,0.0009837150573730469,63,
+I2,SOP merged state: width 2,0.25,53.75,valid LB,0.0,0.001055002212524414,35,
+I2,SOP merged state: width 4,0.25,53.75,valid LB,0.0,0.0010638236999511719,21,
+I2,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.25,53.8125,valid LB,25.0,0.0010542869567871094,63,
+I2,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.25,53.8125,valid LB,25.0,0.0011370182037353516,63,
+I2,SOP merged state: merge all (one cell per stage),0.25,53.75,valid LB,0.0,0.0006818771362304688,3,
+I2,SOP upstream cumulative_dp,0.5,53.875,valid LB,50.0,0.00014281272888183594,64,returned minimizer r = 0: False
+I2,SOP upstream joint_min,0.5,53.875,valid LB,50.0,0.00011610984802246094,64,via cumulative_dp; returned minimizer r = 0: False
+I2,SOP grouped two-level DP,0.5,53.875,valid LB,50.0,0.00032806396484375,35,
+I2,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),0.5,53.875,valid LB,50.0,0.014657020568847656,,
+I2,SOP merged state: exact (every state),0.5,53.875,valid LB,50.0,0.0013010501861572266,63,
+I2,SOP merged state: width 2,0.5,53.75,valid LB,0.0,0.0011219978332519531,35,
+I2,SOP merged state: width 4,0.5,53.75,valid LB,0.0,0.001049041748046875,21,
+I2,"SOP merged state: keep volume/capacity rows, merge forcing rows",0.5,53.875,valid LB,50.0,0.0011811256408691406,63,
+I2,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",0.5,53.875,valid LB,50.0,0.0011210441589355469,63,
+I2,SOP merged state: merge all (one cell per stage),0.5,53.75,valid LB,0.0,0.0006809234619140625,3,
+I2,SOP upstream cumulative_dp,1.0,54.0,valid LB; LB = UB optimality proof,100.0,0.0001399517059326172,64,returned minimizer r = 0: True
+I2,SOP upstream joint_min,1.0,54.0,valid LB,100.0,0.00011396408081054688,64,via cumulative_dp; returned minimizer r = 0: True
+I2,SOP grouped two-level DP,1.0,54.0,valid LB,100.0,0.0003600120544433594,35,
+I2,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),1.0,54.0,valid LB,100.0,0.013516664505004883,,
+I2,SOP merged state: exact (every state),1.0,54.0,valid LB,100.0,0.0009989738464355469,63,
+I2,SOP merged state: width 2,1.0,53.75,valid LB,0.0,0.0009570121765136719,35,
+I2,SOP merged state: width 4,1.0,53.75,valid LB,0.0,0.0008208751678466797,21,
+I2,"SOP merged state: keep volume/capacity rows, merge forcing rows",1.0,54.0,valid LB,100.0,0.0008518695831298828,63,
+I2,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",1.0,54.0,valid LB,100.0,0.0008840560913085938,63,
+I2,SOP merged state: merge all (one cell per stage),1.0,53.75,valid LB,0.0,0.0004749298095703125,3,
+I2,SOP upstream cumulative_dp,1.01,54.0,valid LB; LB = UB optimality proof,100.0,0.00014519691467285156,64,returned minimizer r = 0: True
+I2,SOP upstream joint_min,1.01,54.0,valid LB,100.0,0.00011992454528808594,64,via cumulative_dp; returned minimizer r = 0: True
+I2,SOP grouped two-level DP,1.01,54.0,valid LB,100.0,0.00028014183044433594,35,
+I2,z_AU value check: CPLEX MIQP best bound (not the SOP kernel),1.01,54.0,valid LB,100.0,0.01308298110961914,,
+I2,SOP merged state: exact (every state),1.01,54.0,valid LB,100.0,0.0013458728790283203,63,
+I2,SOP merged state: width 2,1.01,53.75,valid LB,0.0,0.0009019374847412109,35,
+I2,SOP merged state: width 4,1.01,53.75,valid LB,0.0,0.0008461475372314453,21,
+I2,"SOP merged state: keep volume/capacity rows, merge forcing rows",1.01,54.0,valid LB,100.0,0.0008347034454345703,63,
+I2,"SOP merged state: sum by row kind (forcing, min-volume, each capacity row)",1.01,54.0,valid LB,100.0,0.0008859634399414062,63,
+I2,SOP merged state: merge all (one cell per stage),1.01,53.75,valid LB,0.0,0.000431060791015625,3,
+I2,rho_min / rho* (bisection),,0.9997844696044922,ratio,,,,upstream cumulative_dp

@@ -1,0 +1,891 @@
+{
+ "bench": "I2",
+ "problem": "I2: two blocks at one bottleneck (paper Section 7.2)",
+ "meta": {},
+ "subunits": 3,
+ "columns": 33,
+ "rows": 1,
+ "columns_per_subunit": {
+  "block A": 2,
+  "block B": 2,
+  "section s": 29
+ },
+ "row_families": {
+  "R2": 1
+ },
+ "joint_choices": 116.0,
+ "LP_dw": {
+  "z": 53.75,
+  "secs": 0.001583099365234375
+ },
+ "LP_highs": {
+  "status": "Optimal",
+  "obj": 53.75,
+  "bound": 53.75,
+  "secs": 0.00029587745666503906,
+  "sel": null,
+  "nodes": null
+ },
+ "LP_explained": {
+  "fractional_columns": [
+   [
+    "block B",
+    "B:alt",
+    0.083333
+   ],
+   [
+    "block B",
+    "B:main",
+    0.916667
+   ]
+  ],
+  "priced_rows": [
+   [
+    "R2:s",
+    3.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "priced_by_family": {
+   "R2": 1
+  }
+ },
+ "MILP_highs": {
+  "status": "Optimal",
+  "obj": 54.0,
+  "bound": 54.0,
+  "secs": 0.004886150360107422,
+  "sel": [
+   "A:alt",
+   "B:main",
+   "s:N=12"
+  ],
+  "nodes": 1
+ },
+ "MILP_cplex": {
+  "status": "integer optimal solution",
+  "obj": 54.0,
+  "bound": 54.0,
+  "secs": 0.009286165237426758,
+  "sel": [
+   "A:alt",
+   "B:main",
+   "s:N=12"
+  ]
+ },
+ "MILP_feasible_in_P": true,
+ "upstream_exact": {
+  "v": 54.0,
+  "timed_out": false,
+  "nodes": 37,
+  "secs": 0.0004050731658935547
+ },
+ "enumeration": {
+  "v": 54.0,
+  "plans": 116.0,
+  "secs": 0.00013875961303710938
+ },
+ "LR_at_LP_duals": {
+  "LB": 53.75
+ },
+ "LR_subgradient": {
+  "LB": 53.75,
+  "best_iter": 2,
+  "iters": 300,
+  "secs": 0.00781702995300293
+ },
+ "threshold": {
+  "z_LP": 53.75,
+  "z_IP": 54.0,
+  "L_mu": 53.75,
+  "rho_star_paper": 0.25,
+  "rho_star_code": 0.5
+ },
+ "sequential": {
+  "blocking_first": {
+   "plan": "A main, B main (each block's cost alone)",
+   "total": 126.0,
+   "label": "feasible UB"
+  },
+  "timetable_first": {
+   "plan": "section picks N = 0 (its cost alone), both blocks forced to alt",
+   "total": 84.0,
+   "label": "feasible UB"
+  },
+  "price_only_both_blocks": {
+   "sequence": [
+    "11",
+    "00",
+    "11",
+    "00"
+   ],
+   "label": "heuristic: oscillates between 11 and 00, no plan reached, no bound"
+  },
+  "single_moves_from_11": {
+   "path": [
+    "11",
+    "01"
+   ],
+   "total": 54.0,
+   "label": "feasible UB (stops at a plan no single move improves)"
+  },
+  "W_checked_against_appendix_A_code": true
+ },
+ "trace_optimum": [
+  {
+   "subunit": "block A",
+   "column": "A:alt",
+   "cost": 48.0,
+   "delta": {},
+   "state_nonzero": {}
+  },
+  {
+   "subunit": "block B",
+   "column": "B:main",
+   "cost": 0.0,
+   "delta": {
+    "R2:s": 12
+   },
+   "state_nonzero": {
+    "R2:s": 12.0
+   }
+  },
+  {
+   "subunit": "section s",
+   "column": "s:N=12",
+   "cost": 6.0,
+   "delta": {
+    "R2:s": -12
+   },
+   "state_nonzero": {}
+  }
+ ],
+ "stage_counts": {
+  "blocks, then section": [
+   {
+    "stage": 1,
+    "subunit": "block A",
+    "states": 2,
+    "cumulative": 3
+   },
+   {
+    "stage": 2,
+    "subunit": "block B",
+    "states": 4,
+    "cumulative": 7
+   },
+   {
+    "stage": 3,
+    "subunit": "section s",
+    "states": 57,
+    "cumulative": 64
+   }
+  ],
+  "section, then blocks": [
+   {
+    "stage": 1,
+    "subunit": "section s",
+    "states": 29,
+    "cumulative": 30
+   },
+   {
+    "stage": 2,
+    "subunit": "block A",
+    "states": 45,
+    "cumulative": 75
+   },
+   {
+    "stage": 3,
+    "subunit": "block B",
+    "states": 57,
+    "cumulative": 132
+   }
+  ]
+ },
+ "dp_order": "blocks, then section",
+ "sop_sweep": [
+  {
+   "frac": 0.0,
+   "rho_paper": 0.0,
+   "rho_code": 0.0,
+   "cumulative_dp": {
+    "q": 53.75,
+    "states": 64,
+    "secs": 0.00011014938354492188,
+    "complete": true,
+    "zero_residual": false,
+    "x": [
+     "A:alt",
+     "B:main",
+     "s:N=11"
+    ]
+   },
+   "joint_min": {
+    "q": 53.75,
+    "nodes": 64,
+    "timed_out": false,
+    "secs": 0.00010991096496582031,
+    "complete": true,
+    "via": "cumulative_dp",
+    "zero_residual": false
+   },
+   "grouped_dp": {
+    "q": 53.75,
+    "complete": true,
+    "inner": 35,
+    "outer": 61,
+    "menus": [
+     4,
+     29
+    ],
+    "cross": 1,
+    "secs": 0.0004990100860595703
+   },
+   "miqp_cplex": {
+    "status": "integer optimal solution",
+    "value": 53.75,
+    "bound": 53.75,
+    "secs": 0.008461952209472656,
+    "upstream_al_value": 53.75,
+    "complete": true
+   },
+   "merged": {
+    "exact (every state)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0009679794311523438,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 2": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 35,
+     "secs": 0.0008687973022460938,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 4": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 21,
+     "secs": 0.0008361339569091797,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "keep volume/capacity rows, merge forcing rows": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0008378028869628906,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "sum by row kind (forcing, min-volume, each capacity row)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.000904083251953125,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "merge all (one cell per stage)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 3,
+     "secs": 0.0005052089691162109,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    }
+   }
+  },
+  {
+   "frac": 0.1,
+   "rho_paper": 0.025,
+   "rho_code": 0.05,
+   "cumulative_dp": {
+    "q": 53.775,
+    "states": 64,
+    "secs": 0.0001430511474609375,
+    "complete": true,
+    "zero_residual": false,
+    "x": [
+     "A:alt",
+     "B:main",
+     "s:N=11"
+    ]
+   },
+   "joint_min": {
+    "q": 53.775,
+    "nodes": 64,
+    "timed_out": false,
+    "secs": 0.00011706352233886719,
+    "complete": true,
+    "via": "cumulative_dp",
+    "zero_residual": false
+   },
+   "grouped_dp": {
+    "q": 53.775,
+    "complete": true,
+    "inner": 35,
+    "outer": 61,
+    "menus": [
+     4,
+     29
+    ],
+    "cross": 1,
+    "secs": 0.00026702880859375
+   },
+   "miqp_cplex": {
+    "status": "integer optimal solution",
+    "value": 53.775,
+    "bound": 53.775,
+    "secs": 0.011286020278930664,
+    "upstream_al_value": 53.775,
+    "complete": true
+   },
+   "merged": {
+    "exact (every state)": {
+     "q": 53.775,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0009949207305908203,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 2": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 35,
+     "secs": 0.0008728504180908203,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 4": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 21,
+     "secs": 0.0007960796356201172,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "keep volume/capacity rows, merge forcing rows": {
+     "q": 53.775,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0007891654968261719,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "sum by row kind (forcing, min-volume, each capacity row)": {
+     "q": 53.775,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0009198188781738281,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "merge all (one cell per stage)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 3,
+     "secs": 0.0004668235778808594,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    }
+   }
+  },
+  {
+   "frac": 0.25,
+   "rho_paper": 0.0625,
+   "rho_code": 0.125,
+   "cumulative_dp": {
+    "q": 53.8125,
+    "states": 64,
+    "secs": 0.00015115737915039062,
+    "complete": true,
+    "zero_residual": false,
+    "x": [
+     "A:alt",
+     "B:main",
+     "s:N=11"
+    ]
+   },
+   "joint_min": {
+    "q": 53.8125,
+    "nodes": 64,
+    "timed_out": false,
+    "secs": 0.00011992454528808594,
+    "complete": true,
+    "via": "cumulative_dp",
+    "zero_residual": false
+   },
+   "grouped_dp": {
+    "q": 53.8125,
+    "complete": true,
+    "inner": 35,
+    "outer": 61,
+    "menus": [
+     4,
+     29
+    ],
+    "cross": 1,
+    "secs": 0.00027108192443847656
+   },
+   "miqp_cplex": {
+    "status": "integer optimal solution",
+    "value": 53.8125,
+    "bound": 53.8125,
+    "secs": 0.013870000839233398,
+    "upstream_al_value": 53.8125,
+    "complete": true
+   },
+   "merged": {
+    "exact (every state)": {
+     "q": 53.8125,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0009837150573730469,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 2": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 35,
+     "secs": 0.001055002212524414,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 4": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 21,
+     "secs": 0.0010638236999511719,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "keep volume/capacity rows, merge forcing rows": {
+     "q": 53.8125,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0010542869567871094,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "sum by row kind (forcing, min-volume, each capacity row)": {
+     "q": 53.8125,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0011370182037353516,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "merge all (one cell per stage)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 3,
+     "secs": 0.0006818771362304688,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    }
+   }
+  },
+  {
+   "frac": 0.5,
+   "rho_paper": 0.125,
+   "rho_code": 0.25,
+   "cumulative_dp": {
+    "q": 53.875,
+    "states": 64,
+    "secs": 0.00014281272888183594,
+    "complete": true,
+    "zero_residual": false,
+    "x": [
+     "A:alt",
+     "B:main",
+     "s:N=11"
+    ]
+   },
+   "joint_min": {
+    "q": 53.875,
+    "nodes": 64,
+    "timed_out": false,
+    "secs": 0.00011610984802246094,
+    "complete": true,
+    "via": "cumulative_dp",
+    "zero_residual": false
+   },
+   "grouped_dp": {
+    "q": 53.875,
+    "complete": true,
+    "inner": 35,
+    "outer": 61,
+    "menus": [
+     4,
+     29
+    ],
+    "cross": 1,
+    "secs": 0.00032806396484375
+   },
+   "miqp_cplex": {
+    "status": "integer optimal solution",
+    "value": 53.875,
+    "bound": 53.875,
+    "secs": 0.014657020568847656,
+    "upstream_al_value": 53.875,
+    "complete": true
+   },
+   "merged": {
+    "exact (every state)": {
+     "q": 53.875,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0013010501861572266,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 2": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 35,
+     "secs": 0.0011219978332519531,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 4": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 21,
+     "secs": 0.001049041748046875,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "keep volume/capacity rows, merge forcing rows": {
+     "q": 53.875,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0011811256408691406,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "sum by row kind (forcing, min-volume, each capacity row)": {
+     "q": 53.875,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0011210441589355469,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "merge all (one cell per stage)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 3,
+     "secs": 0.0006809234619140625,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    }
+   }
+  },
+  {
+   "frac": 1.0,
+   "rho_paper": 0.25,
+   "rho_code": 0.5,
+   "cumulative_dp": {
+    "q": 54.0,
+    "states": 64,
+    "secs": 0.0001399517059326172,
+    "complete": true,
+    "zero_residual": true,
+    "x": [
+     "A:alt",
+     "B:main",
+     "s:N=12"
+    ]
+   },
+   "joint_min": {
+    "q": 54.0,
+    "nodes": 64,
+    "timed_out": false,
+    "secs": 0.00011396408081054688,
+    "complete": true,
+    "via": "cumulative_dp",
+    "zero_residual": true
+   },
+   "grouped_dp": {
+    "q": 54.0,
+    "complete": true,
+    "inner": 35,
+    "outer": 61,
+    "menus": [
+     4,
+     29
+    ],
+    "cross": 1,
+    "secs": 0.0003600120544433594
+   },
+   "miqp_cplex": {
+    "status": "integer optimal solution",
+    "value": 54.0,
+    "bound": 54.0,
+    "secs": 0.013516664505004883,
+    "upstream_al_value": 54.0,
+    "complete": true
+   },
+   "merged": {
+    "exact (every state)": {
+     "q": 54.0,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0009989738464355469,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 2": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 35,
+     "secs": 0.0009570121765136719,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 4": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 21,
+     "secs": 0.0008208751678466797,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "keep volume/capacity rows, merge forcing rows": {
+     "q": 54.0,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0008518695831298828,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "sum by row kind (forcing, min-volume, each capacity row)": {
+     "q": 54.0,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0008840560913085938,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "merge all (one cell per stage)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 3,
+     "secs": 0.0004749298095703125,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    }
+   }
+  },
+  {
+   "frac": 1.01,
+   "rho_paper": 0.2525,
+   "rho_code": 0.505,
+   "cumulative_dp": {
+    "q": 54.0,
+    "states": 64,
+    "secs": 0.00014519691467285156,
+    "complete": true,
+    "zero_residual": true,
+    "x": [
+     "A:alt",
+     "B:main",
+     "s:N=12"
+    ]
+   },
+   "joint_min": {
+    "q": 54.0,
+    "nodes": 64,
+    "timed_out": false,
+    "secs": 0.00011992454528808594,
+    "complete": true,
+    "via": "cumulative_dp",
+    "zero_residual": true
+   },
+   "grouped_dp": {
+    "q": 54.0,
+    "complete": true,
+    "inner": 35,
+    "outer": 61,
+    "menus": [
+     4,
+     29
+    ],
+    "cross": 1,
+    "secs": 0.00028014183044433594
+   },
+   "miqp_cplex": {
+    "status": "integer optimal solution",
+    "value": 54.0,
+    "bound": 54.0,
+    "secs": 0.01308298110961914,
+    "upstream_al_value": 54.0,
+    "complete": true
+   },
+   "merged": {
+    "exact (every state)": {
+     "q": 54.0,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0013458728790283203,
+     "plan_cost": 54.0,
+     "plan_zero_residual": true,
+     "certificate": true
+    },
+    "width 2": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 35,
+     "secs": 0.0009019374847412109,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "width 4": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 21,
+     "secs": 0.0008461475372314453,
+     "plan_cost": 50.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    },
+    "keep volume/capacity rows, merge forcing rows": {
+     "q": 54.0,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0008347034454345703,
+     "plan_cost": 54.0,
+     "plan_zero_residual": true,
+     "certificate": true
+    },
+    "sum by row kind (forcing, min-volume, each capacity row)": {
+     "q": 54.0,
+     "complete": true,
+     "cells": 63,
+     "secs": 0.0008859634399414062,
+     "plan_cost": 54.0,
+     "plan_zero_residual": true,
+     "certificate": true
+    },
+    "merge all (one cell per stage)": {
+     "q": 53.75,
+     "complete": true,
+     "cells": 3,
+     "secs": 0.000431060791015625,
+     "plan_cost": 2.75,
+     "plan_zero_residual": false,
+     "certificate": false
+    }
+   }
+  }
+ ],
+ "minimizers": {
+  "1.0": {
+   "complete": true,
+   "z_AU": 54.0,
+   "plans": [
+    {
+     "names": [
+      "A:alt",
+      "B:main",
+      "s:N=11"
+     ],
+     "cost": 50.75,
+     "feasible": false
+    },
+    {
+     "names": [
+      "A:alt",
+      "B:main",
+      "s:N=12"
+     ],
+     "cost": 54.0,
+     "feasible": true
+    }
+   ],
+   "how": "enumeration"
+  },
+  "1.01": {
+   "complete": true,
+   "z_AU": 54.0,
+   "plans": [
+    {
+     "names": [
+      "A:alt",
+      "B:main",
+      "s:N=12"
+     ],
+     "cost": 54.0,
+     "feasible": true
+    }
+   ],
+   "how": "enumeration"
+  }
+ },
+ "rho_min": {
+  "rho_min_paper": 0.24994611740112305,
+  "ratio": 0.9997844696044922,
+  "bracket": [
+   0.24994587898254395,
+   0.24994611740112305
+  ],
+  "how": "upstream cumulative_dp",
+  "secs": 0.002218008041381836
+ },
+ "peak_rss_mb_self_children": [
+  80.9,
+  18.6
+ ],
+ "secs_total": 0.32854390144348145,
+ "one_at_a_time_block_coordinate": {
+  "value": 54.0,
+  "plan": [
+   "A:alt",
+   "B:main",
+   "s:N=11"
+  ],
+  "feasible": false,
+  "objective": 50.75,
+  "start": "blocking-first plan",
+  "label": "heuristic estimate: block-coordinate augmented optimization heuristic (upstream core.one_at_a_time at rho*; not ADMM, the paper's Section 6 ADMM has no runnable code); its plan is a feasible UB if feasible"
+ }
+}
