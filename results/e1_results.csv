@@ -1,0 +1,81 @@
+group,instance,method,rho_over_rho_star,value,label,pct_LP_gap_closed
+same direction,case04,"LP (upstream dw_lp, X_ref)",,38.0,valid LB,
+same direction,case04,"MILP path, HiGHS (X_ref)",,38.0,feasible UB + optimality proof,
+same direction,case04,"MILP path, CPLEX CLI (X_ref) [optional solver]",,38.0,feasible UB + optimality proof,
+same direction,case04,"MILP compact big-M, HiGHS",,37.99999999999999,feasible UB + optimality proof,
+same direction,case04,enumeration of all pairs (X_UB),,38.0,optimal (exhaustive),
+same direction,case04,classical LR at LP duals,,38.0,valid LB,
+same direction,case04,"classical LR, subgradient 300 it",,37.99999999999999,valid LB,
+same direction,case04,"[legacy] old prototype LR, 300 it",,37.99999998382287,"valid LB (legacy, not reproducible from this repo)",
+same direction,case04,SOP cumulative_dp,0.0,38.0,valid LB,
+same direction,case04,SOP joint_min,0.0,38.0,valid LB,
+same direction,case04,SOP cumulative_dp,0.1,38.0,valid LB,
+same direction,case04,SOP joint_min,0.1,38.0,valid LB,
+same direction,case04,SOP cumulative_dp,0.25,38.0,valid LB,
+same direction,case04,SOP joint_min,0.25,38.0,valid LB,
+same direction,case04,SOP cumulative_dp,0.5,38.0,valid LB,
+same direction,case04,SOP joint_min,0.5,38.0,valid LB,
+same direction,case04,SOP cumulative_dp,1.0,38.0,valid LB,
+same direction,case04,SOP joint_min,1.0,38.0,valid LB,
+same direction,case04,SOP cumulative_dp,1.01,38.0,valid LB,
+same direction,case04,SOP joint_min,1.01,38.0,valid LB,
+same direction,case04g,"LP (upstream dw_lp, X_ref)",,30.0,valid LB,0.0
+same direction,case04g,"MILP path, HiGHS (X_ref)",,31.0,feasible UB + optimality proof,
+same direction,case04g,"MILP path, CPLEX CLI (X_ref) [optional solver]",,31.0,feasible UB + optimality proof,
+same direction,case04g,"MILP compact big-M, HiGHS",,31.0,feasible UB + optimality proof,
+same direction,case04g,enumeration of all pairs (X_UB),,31.0,optimal (exhaustive),
+same direction,case04g,classical LR at LP duals,,30.0,valid LB,0.0
+same direction,case04g,"classical LR, subgradient 300 it",,29.037193787199634,valid LB,-96.28
+same direction,case04g,"[legacy] old prototype LR, 300 it",,24.658977464880333,"valid LB (legacy, not reproducible from this repo)",-534.1
+same direction,case04g,SOP cumulative_dp,0.0,30.0,valid LB,0.0
+same direction,case04g,SOP joint_min,0.0,30.0,valid LB,0.0
+same direction,case04g,SOP cumulative_dp,0.1,30.1,valid LB,10.0
+same direction,case04g,SOP joint_min,0.1,30.1,valid LB,10.0
+same direction,case04g,SOP cumulative_dp,0.25,30.25,valid LB,25.0
+same direction,case04g,SOP joint_min,0.25,30.25,valid LB,25.0
+same direction,case04g,SOP cumulative_dp,0.5,30.5,valid LB,50.0
+same direction,case04g,SOP joint_min,0.5,30.5,valid LB,50.0
+same direction,case04g,SOP cumulative_dp,1.0,31.0,valid LB = z_IP (LB = UB optimality proof),100.0
+same direction,case04g,SOP joint_min,1.0,31.0,valid LB = z_IP (LB = UB optimality proof),100.0
+same direction,case04g,SOP cumulative_dp,1.01,31.0,valid LB = z_IP (LB = UB optimality proof),100.0
+same direction,case04g,SOP joint_min,1.01,31.0,valid LB = z_IP (LB = UB optimality proof),100.0
+opposing (A4),case04o,"LP (upstream dw_lp, X_ref)",,38.0,valid LB,
+opposing (A4),case04o,"MILP path, HiGHS (X_ref)",,38.0,feasible UB + optimality proof,
+opposing (A4),case04o,"MILP path, CPLEX CLI (X_ref) [optional solver]",,38.0,feasible UB + optimality proof,
+opposing (A4),case04o,"MILP compact big-M, HiGHS",,38.0,feasible UB + optimality proof,
+opposing (A4),case04o,enumeration of all pairs (X_UB),,38.0,optimal (exhaustive),
+opposing (A4),case04o,classical LR at LP duals,,38.0,valid LB,
+opposing (A4),case04o,"classical LR, subgradient 300 it",,38.0,valid LB,
+opposing (A4),case04o,"[legacy] old prototype LR, 300 it",,30.0,"valid LB (legacy, not reproducible from this repo)",
+opposing (A4),case04o,SOP cumulative_dp,0.0,38.0,valid LB,
+opposing (A4),case04o,SOP joint_min,0.0,38.0,valid LB,
+opposing (A4),case04o,SOP cumulative_dp,0.1,38.0,valid LB,
+opposing (A4),case04o,SOP joint_min,0.1,38.0,valid LB,
+opposing (A4),case04o,SOP cumulative_dp,0.25,38.0,valid LB,
+opposing (A4),case04o,SOP joint_min,0.25,38.0,valid LB,
+opposing (A4),case04o,SOP cumulative_dp,0.5,38.0,valid LB,
+opposing (A4),case04o,SOP joint_min,0.5,38.0,valid LB,
+opposing (A4),case04o,SOP cumulative_dp,1.0,38.0,valid LB,
+opposing (A4),case04o,SOP joint_min,1.0,38.0,valid LB,
+opposing (A4),case04o,SOP cumulative_dp,1.01,38.0,valid LB,
+opposing (A4),case04o,SOP joint_min,1.01,38.0,valid LB,
+opposing (A4),case04og,"LP (upstream dw_lp, X_ref)",,18.5,valid LB,0.0
+opposing (A4),case04og,"MILP path, HiGHS (X_ref)",,19.0,feasible UB + optimality proof,
+opposing (A4),case04og,"MILP path, CPLEX CLI (X_ref) [optional solver]",,19.0,feasible UB + optimality proof,
+opposing (A4),case04og,"MILP compact big-M, HiGHS",,18.999999000000003,feasible UB + optimality proof,
+opposing (A4),case04og,enumeration of all pairs (X_UB),,19.0,optimal (exhaustive),
+opposing (A4),case04og,classical LR at LP duals,,18.5,valid LB,0.0
+opposing (A4),case04og,"classical LR, subgradient 300 it",,18.066022652561117,valid LB,-86.8
+opposing (A4),case04og,"[legacy] old prototype LR, 300 it",,13.0,"valid LB (legacy, not reproducible from this repo)",-1100.0
+opposing (A4),case04og,SOP cumulative_dp,0.0,18.5,valid LB,0.0
+opposing (A4),case04og,SOP joint_min,0.0,18.5,valid LB,0.0
+opposing (A4),case04og,SOP cumulative_dp,0.1,18.55,valid LB,10.0
+opposing (A4),case04og,SOP joint_min,0.1,18.55,valid LB,10.0
+opposing (A4),case04og,SOP cumulative_dp,0.25,18.625,valid LB,25.0
+opposing (A4),case04og,SOP joint_min,0.25,18.625,valid LB,25.0
+opposing (A4),case04og,SOP cumulative_dp,0.5,18.75,valid LB,50.0
+opposing (A4),case04og,SOP joint_min,0.5,18.75,valid LB,50.0
+opposing (A4),case04og,SOP cumulative_dp,1.0,19.0,valid LB = z_IP (LB = UB optimality proof),100.0
+opposing (A4),case04og,SOP joint_min,1.0,19.0,valid LB = z_IP (LB = UB optimality proof),100.0
+opposing (A4),case04og,SOP cumulative_dp,1.01,19.0,valid LB = z_IP (LB = UB optimality proof),100.0
+opposing (A4),case04og,SOP joint_min,1.01,19.0,valid LB = z_IP (LB = UB optimality proof),100.0

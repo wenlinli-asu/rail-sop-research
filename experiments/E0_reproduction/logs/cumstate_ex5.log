@@ -1,0 +1,11 @@
+kab	2 columns	2 rows	2 states
+kac	3 columns	8 rows	6 states
+kad	5 columns	14 rows	30 states
+kbc	2 columns	3 rows	60 states
+kbd	3 columns	7 rows	180 states
+kcd	2 columns	2 rows	360 states
+yard a	8 columns	9 rows	2880 states
+yard b	4 columns	8 rows	11520 states
+yard c	2 columns	4 rows	23040 states
+total 38079 (with the empty start)
+$PY -I cumstate_ex5.py  0.40s user 0.15s system 53% cpu 1.029 total

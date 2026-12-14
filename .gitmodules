@@ -1,0 +1,6 @@
+[submodule "upstream/second-order-pricing"]
+	path = upstream/second-order-pricing
+	url = https://github.com/asu-trans-ai-lab/second-order-pricing
+[submodule "upstream/sop-vrptw-routeopt"]
+	path = upstream/sop-vrptw-routeopt
+	url = https://github.com/asu-trans-ai-lab/sop-vrptw-routeopt

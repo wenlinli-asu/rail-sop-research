@@ -1,0 +1,1000 @@
+[
+ {
+  "instance": "case04",
+  "name": "case04_two_trains_three_resources",
+  "headway": 3.0,
+  "jobs": [
+   [
+    "A",
+    0.0,
+    [
+     [
+      1,
+      5.0
+     ],
+     [
+      2,
+      5.0
+     ],
+     [
+      3,
+      5.0
+     ]
+    ]
+   ],
+   [
+    "B",
+    0.0,
+    [
+     [
+      1,
+      5.0
+     ],
+     [
+      2,
+      5.0
+     ],
+     [
+      3,
+      5.0
+     ]
+    ]
+   ]
+  ],
+  "LP_by_delay_cap": {
+   "12": {
+    "columns": 910,
+    "rows": 60,
+    "z_LP": 38.0,
+    "secs": 0.023655176162719727
+   },
+   "20": {
+    "columns": 3542,
+    "rows": 84,
+    "z_LP": 38.0,
+    "secs": 0.1381521224975586
+   },
+   "30": {
+    "columns": 10912,
+    "rows": 114,
+    "z_LP": 38.0,
+    "secs": 0.33233118057250977
+   }
+  },
+  "LP_highs_ref": {
+   "status": "Optimal",
+   "obj": 38.0,
+   "bound": 38.0,
+   "secs": 0.10588383674621582,
+   "sel": null,
+   "nodes": null
+  },
+  "MILP_highs_ref": {
+   "status": "Optimal",
+   "obj": 38.0,
+   "bound": 38.0,
+   "secs": 73.88485074043274,
+   "sel": [
+    "A:s=(8, 13, 18)",
+    "B:s=(0, 5, 10)"
+   ],
+   "nodes": 1
+  },
+  "MILP_cplex_ref": {
+   "status": "integer optimal solution",
+   "obj": 38.0,
+   "bound": 38.0,
+   "secs": 0.30530500411987305,
+   "sel": [
+    "A:s=(0, 5, 10)",
+    "B:s=(8, 13, 18)"
+   ]
+  },
+  "MILP_compact_highs": {
+   "status": "Optimal",
+   "obj": 37.99999999999999,
+   "bound": 37.99999999999999,
+   "secs": 0.007172822952270508,
+   "starts": {
+    "A": [
+     8,
+     13,
+     18
+    ],
+    "B": [
+     0,
+     5,
+     10
+    ]
+   },
+   "big_M": 110.0
+  },
+  "X_UB": {
+   "max_delay": 8,
+   "columns": 330,
+   "rows": 48,
+   "z_LP": 38.0,
+   "secs": 0.006275177001953125
+  },
+  "upstream_exact_XUB": {
+   "v": 38.0,
+   "x": [
+    "A:s=(0, 5, 10)",
+    "B:s=(8, 13, 18)"
+   ],
+   "nodes": 332,
+   "timed_out": false,
+   "secs": 0.27557802200317383
+  },
+  "enumeration_XUB": {
+   "pairs": 27225,
+   "feasible": 2,
+   "v": 38.0,
+   "x": [
+    "A:s=(0, 5, 10)",
+    "B:s=(8, 13, 18)"
+   ],
+   "by_order": {
+    "AAA": [
+     38.0,
+     [
+      "A:s=(0, 5, 10)",
+      "B:s=(8, 13, 18)"
+     ]
+    ],
+    "BBB": [
+     38.0,
+     [
+      "A:s=(8, 13, 18)",
+      "B:s=(0, 5, 10)"
+     ]
+    ]
+   },
+   "secs": 0.24978399276733398
+  },
+  "LR_upstream_at_LP_duals": {
+   "LB": 38.0
+  },
+  "LR_upstream_subgradient": {
+   "LB": 37.99999999999999,
+   "best_iter": 1,
+   "iters": 300,
+   "secs": 0.5296928882598877
+  },
+  "LR_old_idp_lab": {
+   "LB": 37.99999998382287,
+   "UB": 38.0,
+   "horizon": 33.0,
+   "secs": 0.0998239517211914
+  },
+  "old_global_resource_dp": {
+   "v": 38.0,
+   "states": 37,
+   "secs": 0.00012183189392089844,
+   "dispatch": [
+    [
+     "A",
+     1,
+     0.0,
+     5.0
+    ],
+    [
+     "A",
+     2,
+     5.0,
+     10.0
+    ],
+    [
+     "B",
+     1,
+     8.0,
+     13.0
+    ],
+    [
+     "A",
+     3,
+     10.0,
+     15.0
+    ],
+    [
+     "B",
+     2,
+     13.0,
+     18.0
+    ],
+    [
+     "B",
+     3,
+     18.0,
+     23.0
+    ]
+   ]
+  },
+  "old_single_train_dp_free_run": {
+   "A": 15.0,
+   "B": 15.0
+  },
+  "threshold": {
+   "z_LR_mu": 38.0,
+   "z_IP": 38.0,
+   "rho_star_paper": 0.0,
+   "rho_star_code": 0.0,
+   "delta": 1
+  },
+  "sop_sweep": [
+   {
+    "frac": 0.0,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 9241,
+    "secs": 0.44929981231689453
+   },
+   {
+    "frac": 0.0,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 287,
+    "secs": 3.9884400367736816
+   },
+   {
+    "frac": 0.1,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 9241,
+    "secs": 0.4501168727874756
+   },
+   {
+    "frac": 0.1,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 287,
+    "secs": 3.94675612449646
+   },
+   {
+    "frac": 0.25,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 9241,
+    "secs": 0.5580291748046875
+   },
+   {
+    "frac": 0.25,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 287,
+    "secs": 4.282471179962158
+   },
+   {
+    "frac": 0.5,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 9241,
+    "secs": 0.5786597728729248
+   },
+   {
+    "frac": 0.5,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 287,
+    "secs": 3.5040640830993652
+   },
+   {
+    "frac": 1.0,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 9241,
+    "secs": 0.4866459369659424
+   },
+   {
+    "frac": 1.0,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 287,
+    "secs": 3.7145140171051025
+   },
+   {
+    "frac": 1.01,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 9241,
+    "secs": 0.45754504203796387
+   },
+   {
+    "frac": 1.01,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 38.0,
+    "LB": 38.0,
+    "complete": true,
+    "closed_pct": null,
+    "certificate": true,
+    "x": [
+     "A:s=(0, 5, 10)",
+     "B:s=(8, 13, 18)"
+    ],
+    "states_or_nodes": 287,
+    "secs": 3.983774185180664
+   }
+  ],
+  "sop_joint_min_routes_to": "branch-and-bound (m = 48 coupled rows > 12, so joint_min does not call cumulative_dp)",
+  "schedules": {
+   "AAA": {
+    "v": 38.0,
+    "occupation": {
+     "A": [
+      [
+       1,
+       0,
+       5
+      ],
+      [
+       2,
+       5,
+       10
+      ],
+      [
+       3,
+       10,
+       15
+      ]
+     ],
+     "B": [
+      [
+       1,
+       8,
+       13
+      ],
+      [
+       2,
+       13,
+       18
+      ],
+      [
+       3,
+       18,
+       23
+      ]
+     ]
+    }
+   },
+   "BBB": {
+    "v": 38.0,
+    "occupation": {
+     "A": [
+      [
+       1,
+       8,
+       13
+      ],
+      [
+       2,
+       13,
+       18
+      ],
+      [
+       3,
+       18,
+       23
+      ]
+     ],
+     "B": [
+      [
+       1,
+       0,
+       5
+      ],
+      [
+       2,
+       5,
+       10
+      ],
+      [
+       3,
+       10,
+       15
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "instance": "case04g",
+  "name": "case04g_two_trains_three_cells_gap",
+  "headway": 3,
+  "jobs": [
+   [
+    "A",
+    0,
+    [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   ],
+   [
+    "B",
+    0,
+    [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   ]
+  ],
+  "LP_by_delay_cap": {
+   "12": {
+    "columns": 910,
+    "rows": 61,
+    "z_LP": 30.0,
+    "secs": 0.02211928367614746
+   },
+   "20": {
+    "columns": 3542,
+    "rows": 85,
+    "z_LP": 30.0,
+    "secs": 0.05327415466308594
+   },
+   "30": {
+    "columns": 10912,
+    "rows": 115,
+    "z_LP": 30.0,
+    "secs": 0.3216381072998047
+   }
+  },
+  "LP_highs_ref": {
+   "status": "Optimal",
+   "obj": 30.0,
+   "bound": 30.0,
+   "secs": 0.07705497741699219,
+   "sel": null,
+   "nodes": null
+  },
+  "MILP_highs_ref": {
+   "status": "Optimal",
+   "obj": 31.0,
+   "bound": 31.0,
+   "secs": 73.81777000427246,
+   "sel": [
+    "A:s=(8, 11, 16)",
+    "B:s=(0, 5, 7)"
+   ],
+   "nodes": 1
+  },
+  "MILP_cplex_ref": {
+   "status": "integer optimal solution",
+   "obj": 31.0,
+   "bound": 31.0,
+   "secs": 0.8551628589630127,
+   "sel": [
+    "A:s=(8, 11, 16)",
+    "B:s=(0, 5, 7)"
+   ]
+  },
+  "MILP_compact_highs": {
+   "status": "Optimal",
+   "obj": 31.0,
+   "bound": 31.0,
+   "secs": 0.007870912551879883,
+   "starts": {
+    "A": [
+     8,
+     11,
+     16
+    ],
+    "B": [
+     0,
+     5,
+     7
+    ]
+   },
+   "big_M": 103
+  },
+  "X_UB": {
+   "max_delay": 8,
+   "columns": 330,
+   "rows": 49,
+   "z_LP": 30.0,
+   "secs": 0.00691676139831543
+  },
+  "upstream_exact_XUB": {
+   "v": 31.0,
+   "x": [
+    "A:s=(8, 11, 16)",
+    "B:s=(0, 5, 7)"
+   ],
+   "nodes": 27227,
+   "timed_out": false,
+   "secs": 0.47621798515319824
+  },
+  "enumeration_XUB": {
+   "pairs": 27225,
+   "feasible": 7,
+   "v": 31.0,
+   "x": [
+    "A:s=(8, 11, 16)",
+    "B:s=(0, 5, 7)"
+   ],
+   "by_order": {
+    "BBB": [
+     31.0,
+     [
+      "A:s=(8, 11, 16)",
+      "B:s=(0, 5, 7)"
+     ]
+    ]
+   },
+   "secs": 0.26569080352783203
+  },
+  "LR_upstream_at_LP_duals": {
+   "LB": 30.0
+  },
+  "LR_upstream_subgradient": {
+   "LB": 29.037193787199634,
+   "best_iter": 14,
+   "iters": 300,
+   "secs": 0.5747780799865723
+  },
+  "LR_old_idp_lab": {
+   "LB": 24.658977464880333,
+   "UB": 32.0,
+   "horizon": 29.0,
+   "secs": 0.10454392433166504
+  },
+  "old_global_resource_dp": {
+   "v": 31.0,
+   "states": 37,
+   "secs": 0.00012183189392089844,
+   "dispatch": [
+    [
+     "B",
+     1,
+     0.0,
+     5.0
+    ],
+    [
+     "B",
+     2,
+     5.0,
+     7.0
+    ],
+    [
+     "B",
+     3,
+     7.0,
+     10.0
+    ],
+    [
+     "A",
+     1,
+     8.0,
+     11.0
+    ],
+    [
+     "A",
+     2,
+     11.0,
+     16.0
+    ],
+    [
+     "A",
+     3,
+     16.0,
+     21.0
+    ]
+   ]
+  },
+  "old_single_train_dp_free_run": {
+   "A": 13.0,
+   "B": 10.0
+  },
+  "threshold": {
+   "z_LR_mu": 30.0,
+   "z_IP": 31.0,
+   "rho_star_paper": 1.0,
+   "rho_star_code": 2.0,
+   "delta": 1
+  },
+  "sop_sweep": [
+   {
+    "frac": 0.0,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 30.0,
+    "LB": 30.0,
+    "complete": true,
+    "closed_pct": 0.0,
+    "certificate": false,
+    "x": [
+     "A:s=(8, 11, 16)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 27379,
+    "secs": 1.312734842300415
+   },
+   {
+    "frac": 0.0,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.0,
+    "rho_code": 0.0,
+    "q": 30.0,
+    "LB": 30.0,
+    "complete": true,
+    "closed_pct": 0.0,
+    "certificate": false,
+    "x": [
+     "A:s=(8, 11, 16)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 686,
+    "secs": 4.060114860534668
+   },
+   {
+    "frac": 0.1,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.1,
+    "rho_code": 0.2,
+    "q": 30.1,
+    "LB": 30.1,
+    "complete": true,
+    "closed_pct": 10.000000000000142,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 27379,
+    "secs": 2.4079649448394775
+   },
+   {
+    "frac": 0.1,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.1,
+    "rho_code": 0.2,
+    "q": 30.1,
+    "LB": 30.1,
+    "complete": true,
+    "closed_pct": 10.000000000000142,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 183,
+    "secs": 4.404055833816528
+   },
+   {
+    "frac": 0.25,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.25,
+    "rho_code": 0.5,
+    "q": 30.25,
+    "LB": 30.25,
+    "complete": true,
+    "closed_pct": 25.0,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 27379,
+    "secs": 2.534420967102051
+   },
+   {
+    "frac": 0.25,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.25,
+    "rho_code": 0.5,
+    "q": 30.25,
+    "LB": 30.25,
+    "complete": true,
+    "closed_pct": 25.0,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 183,
+    "secs": 4.294671058654785
+   },
+   {
+    "frac": 0.5,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 0.5,
+    "rho_code": 1.0,
+    "q": 30.5,
+    "LB": 30.5,
+    "complete": true,
+    "closed_pct": 50.0,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 27379,
+    "secs": 2.505718946456909
+   },
+   {
+    "frac": 0.5,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 0.5,
+    "rho_code": 1.0,
+    "q": 30.5,
+    "LB": 30.5,
+    "complete": true,
+    "closed_pct": 50.0,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 183,
+    "secs": 3.313992977142334
+   },
+   {
+    "frac": 1.0,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 1.0,
+    "rho_code": 2.0,
+    "q": 31.0,
+    "LB": 31.0,
+    "complete": true,
+    "closed_pct": 100.0,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 27379,
+    "secs": 1.9421319961547852
+   },
+   {
+    "frac": 1.0,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 1.0,
+    "rho_code": 2.0,
+    "q": 31.0,
+    "LB": 31.0,
+    "complete": true,
+    "closed_pct": 100.0,
+    "certificate": false,
+    "x": [
+     "A:s=(7, 10, 15)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 192,
+    "secs": 2.8650519847869873
+   },
+   {
+    "frac": 1.01,
+    "method": "cumulative_dp",
+    "via": "cumulative_dp",
+    "rho_paper": 1.01,
+    "rho_code": 2.02,
+    "q": 31.0,
+    "LB": 31.0,
+    "complete": true,
+    "closed_pct": 100.0,
+    "certificate": true,
+    "x": [
+     "A:s=(8, 11, 16)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 27379,
+    "secs": 1.6097958087921143
+   },
+   {
+    "frac": 1.01,
+    "method": "joint_min",
+    "via": "branch-and-bound",
+    "rho_paper": 1.01,
+    "rho_code": 2.02,
+    "q": 31.0,
+    "LB": 31.0,
+    "complete": true,
+    "closed_pct": 100.0,
+    "certificate": true,
+    "x": [
+     "A:s=(8, 11, 16)",
+     "B:s=(0, 5, 7)"
+    ],
+    "states_or_nodes": 191,
+    "secs": 2.840165853500366
+   }
+  ],
+  "sop_joint_min_routes_to": "branch-and-bound (m = 49 coupled rows > 12, so joint_min does not call cumulative_dp)",
+  "schedules": {
+   "BBB": {
+    "v": 31.0,
+    "occupation": {
+     "A": [
+      [
+       1,
+       8,
+       11
+      ],
+      [
+       2,
+       11,
+       16
+      ],
+      [
+       3,
+       16,
+       21
+      ]
+     ],
+     "B": [
+      [
+       1,
+       0,
+       5
+      ],
+      [
+       2,
+       5,
+       7
+      ],
+      [
+       3,
+       7,
+       10
+      ]
+     ]
+    }
+   }
+  }
+ }
+]

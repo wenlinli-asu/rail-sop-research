@@ -1,0 +1,22 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# solver files and licences (never commit)
+*.mps
+*.sol
+*.lp
+cplex.log
+clone*.log
+*.lic
+access.ilm
+gurobi.*
+experiments/E1_timetabling/logs/cplex_cli.log
+
+# built tools and generated outputs
+experiments/E0_reproduction/vrptw/bin/
+experiments/E0_reproduction/vrptw/out/

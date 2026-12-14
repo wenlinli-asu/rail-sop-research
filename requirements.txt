@@ -1,0 +1,7 @@
+# Python >= 3.10. Tested versions are in README.md (Reproduction).
+numpy>=1.26
+scipy>=1.11        # upstream sop/core.py: linprog (HiGHS) for the master LP
+highspy>=1.7       # HiGHS: path MILP / LP, compact MILP (the default solver)
+matplotlib>=3.8    # figures only (experiments/E1_timetabling/make_results.py); optional
+pytest>=8          # tests/
+# Optional, not installed by pip: IBM CPLEX (CLI) for an independent MILP check; set CPLEX_BIN to the `cplex` executable.

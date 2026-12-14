@@ -1,0 +1,17 @@
+pools built + LPs 1.6s; X_UB 330 cols 49 rows z_LP=30; X_ref 10912 cols 115 rows z_LP=30
+
+[mu = LP duals of X_UB] L(X_UB)=30 L(X_ref)=30 rho*_paper(full)=1 nonzero mu=3 sum mu=8
+   0.0rho*: rho_p=0 rho_c=0 | X_UB dp=30 enum=30 | X_ref enum=30 joint_min=30 TIMED OUT (1169 nodes, 126.5s) | tail>=46 -> full=30 | minimizers X_ref 520 (r=0: 0), X_UB 520 (r=0: 0) | x=['A:s=(8, 11, 16)', 'B:s=(0, 5, 7)']
+   0.1rho*: rho_p=0.1 rho_c=0.2 | X_UB dp=30.1 enum=30.1 | X_ref enum=30.1 joint_min=30.1 TIMED OUT (530 nodes, 130.6s) | tail>=46 -> full=30.1 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+  0.25rho*: rho_p=0.25 rho_c=0.5 | X_UB dp=30.25 enum=30.25 | X_ref enum=30.25 joint_min=30.25 TIMED OUT (529 nodes, 125.8s) | tail>=46 -> full=30.25 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+   0.5rho*: rho_p=0.5 rho_c=1 | X_UB dp=30.5 enum=30.5 | X_ref enum=30.5 joint_min=30.5 TIMED OUT (529 nodes, 128.2s) | tail>=47 -> full=30.5 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+   1.0rho*: rho_p=1 rho_c=2 | X_UB dp=31 enum=31 | X_ref enum=31 joint_min=31 TIMED OUT (460 nodes, 126.1s) | tail>=47.5 -> full=31 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+  1.01rho*: rho_p=1.01 rho_c=2.02 | X_UB dp=31 enum=31 | X_ref enum=31 joint_min=31 TIMED OUT (459 nodes, 126.8s) | tail>=47.5 -> full=31 | minimizers X_ref 1 (r=0: 1), X_UB 1 (r=0: 1) | x=['A:s=(8, 11, 16)', 'B:s=(0, 5, 7)']
+
+[mu = LP duals of X_ref] L(X_UB)=30 L(X_ref)=30 rho*_paper(full)=1 nonzero mu=4 sum mu=8
+   0.0rho*: rho_p=0 rho_c=0 | X_UB dp=30 enum=30 | X_ref enum=30 joint_min=30 TIMED OUT (463 nodes, 125.9s) | tail>=46 -> full=30 | minimizers X_ref 30 (r=0: 0), X_UB 30 (r=0: 0) | x=['A:s=(8, 11, 16)', 'B:s=(0, 5, 7)']
+   0.1rho*: rho_p=0.1 rho_c=0.2 | X_UB dp=30.1 enum=30.1 | X_ref enum=30.1 joint_min=30.1 TIMED OUT (360 nodes, 122.4s) | tail>=46 -> full=30.1 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+  0.25rho*: rho_p=0.25 rho_c=0.5 | X_UB dp=30.25 enum=30.25 | X_ref enum=30.25 joint_min=30.25 TIMED OUT (360 nodes, 127.5s) | tail>=46 -> full=30.25 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+   0.5rho*: rho_p=0.5 rho_c=1 | X_UB dp=30.5 enum=30.5 | X_ref enum=30.5 joint_min=30.5 TIMED OUT (316 nodes, 123.6s) | tail>=47.5 -> full=30.5 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+   1.0rho*: rho_p=1 rho_c=2 | X_UB dp=31 enum=31 | X_ref enum=31 joint_min=31 TIMED OUT (291 nodes, 124.7s) | tail>=48.25 -> full=31 | minimizers X_ref 2 (r=0: 0), X_UB 2 (r=0: 0) | x=['A:s=(7, 10, 15)', 'B:s=(0, 5, 7)']
+  1.01rho*: rho_p=1.01 rho_c=2.02 | X_UB dp=31 enum=31 | X_ref enum=31 joint_min=31 TIMED OUT (290 nodes, 124.3s) | tail>=48.26 -> full=31 | minimizers X_ref 1 (r=0: 1), X_UB 1 (r=0: 1) | x=['A:s=(8, 11, 16)', 'B:s=(0, 5, 7)']

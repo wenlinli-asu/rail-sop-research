@@ -1,0 +1,12 @@
+== ours
+{"ng": 12, "ng_ok": true, "ng_labels": 2168, "ng_sec": 0.0012, "bidir": false, "fwd_labels": 0, "bwd_labels": 0, "arc_elim": false, "arcs_before": 650, "arcs_removed": 0, "passes": 0, "arc_sec": 0.0000, "labels": 746, "routes": 191, "complete": true, "list_sec": 0.0024, "peak_mb": -1}
+ub 393.000000 lp_with_cuts 387.050000 gap 5.950000 customers 25
+routes_read 191 routes_rc_within_gap 191 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 106 covers_within_gap 1 seconds 0.000053 complete 1 memo 1
+best_true_cost 393.000000 vehicles 4
+== reported
+{"ng": 12, "ng_ok": true, "ng_labels": 2168, "ng_sec": 0.0011, "bidir": false, "fwd_labels": 0, "bwd_labels": 0, "arc_elim": false, "arcs_before": 650, "arcs_removed": 0, "passes": 0, "arc_sec": 0.0000, "labels": 746, "routes": 191, "complete": true, "list_sec": 0.0023, "peak_mb": 5}
+ub 393.000000 lp_with_cuts 387.050000 gap 5.950000 customers 25
+routes_read 191 routes_rc_within_gap 191 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 106 covers_within_gap 1 seconds 0.000055 complete 1 memo 1
+best_true_cost 393.000000 vehicles 4

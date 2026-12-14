@@ -1,0 +1,55 @@
+
+== single_track (3 stations, 4 trains): |U|=4 cols=140 rows=96 (E 0, H 96)
+   z_LP=22 z_IP=22 L(mu_LP)=22 rho*_paper=0 rho*_code=0 t_LP=0.01s t_IP=0.72s exact nodes=37803
+   explicit cumulative_dp skipped: product of column counts 1,500,625
+     0.0·rho*  joint_min      via branch-and-bound                  q=            22 closed=     —% cert=False states/nodes=22183 119.82s
+
+== periodic node-based: |U|=3 cols=30 rows=150 (E 150, H 0)
+   z_LP=1 z_IP=2 L(mu_LP)=1 rho*_paper=1 rho*_code=2 t_LP=0.00s t_IP=0.01s exact nodes=35
+     0.0·rho*  joint_min      via branch-and-bound                  q=             1 closed=     0% cert=False states/nodes=26 0.05s
+     0.0·rho*  cumulative_dp  via cumulative_dp                     q=             1 closed=     0% cert=False states/nodes=1111 0.08s
+     0.1·rho*  joint_min      via branch-and-bound                  q=           1.1 closed=    10% cert=False states/nodes=19 0.05s
+     0.1·rho*  cumulative_dp  via cumulative_dp                     q=           1.1 closed=    10% cert=False states/nodes=1111 0.19s
+    0.25·rho*  joint_min      via branch-and-bound                  q=          1.25 closed=    25% cert=False states/nodes=19 0.05s
+    0.25·rho*  cumulative_dp  via cumulative_dp                     q=          1.25 closed=    25% cert=False states/nodes=1111 0.19s
+     0.5·rho*  joint_min      via branch-and-bound                  q=           1.5 closed=    50% cert=False states/nodes=19 0.05s
+     0.5·rho*  cumulative_dp  via cumulative_dp                     q=           1.5 closed=    50% cert=False states/nodes=1111 0.19s
+     1.0·rho*  joint_min      via branch-and-bound                  q=             2 closed=   100% cert=True  states/nodes=21 0.05s
+     1.0·rho*  cumulative_dp  via cumulative_dp                     q=             2 closed=   100% cert=True  states/nodes=1111 0.20s
+    1.01·rho*  joint_min      via branch-and-bound                  q=             2 closed=   100% cert=True  states/nodes=21 0.05s
+    1.01·rho*  cumulative_dp  via cumulative_dp                     q=             2 closed=   100% cert=True  states/nodes=1111 0.19s
+
+== periodic path-based: |U|=3 cols=30 rows=10 (E 0, H 10)
+   z_LP=2 z_IP=2 L(mu_LP)=2 rho*_paper=0 rho*_code=0 t_LP=0.00s t_IP=0.00s exact nodes=35
+     0.0·rho*  joint_min      via cumulative_dp (inside joint_min)  q=             2 closed=     —% cert=False states/nodes=286 0.00s
+     0.0·rho*  cumulative_dp  via cumulative_dp                     q=             2 closed=     —% cert=False states/nodes=286 0.00s
+
+== blocking4 / Example 5, normal demand: |U|=9 cols=31 rows=23 (E 23, H 0)
+   z_LP=513508.2418 z_IP=556000 L(mu_LP)=513508.2418 rho*_paper=42491.758 rho*_code=84983.516 t_LP=0.00s t_IP=0.02s exact nodes=2615
+     0.0·rho*  joint_min      via branch-and-bound                  q=   513508.2418 closed=2.7397e-13% cert=False states/nodes=7199 1.02s
+     0.0·rho*  cumulative_dp  via cumulative_dp                     q=   513508.2418 closed=2.7397e-13% cert=False states/nodes=38079 0.33s
+     0.1·rho*  joint_min      via branch-and-bound                  q=   530174.1758 closed=39.222% cert=False states/nodes=1604 0.51s
+     0.1·rho*  cumulative_dp  via cumulative_dp                     q=   530174.1758 closed=39.222% cert=False states/nodes=38079 0.61s
+    0.25·rho*  joint_min      via branch-and-bound                  q=   540466.3462 closed=63.443% cert=False states/nodes=1416 0.44s
+    0.25·rho*  cumulative_dp  via cumulative_dp                     q=   540466.3462 closed=63.443% cert=False states/nodes=38079 0.60s
+     0.5·rho*  joint_min      via branch-and-bound                  q=   551089.2857 closed=88.443% cert=False states/nodes=1174 0.36s
+     0.5·rho*  cumulative_dp  via cumulative_dp                     q=   551089.2857 closed=88.443% cert=False states/nodes=38079 0.63s
+     1.0·rho*  joint_min      via branch-and-bound                  q=        556000 closed=   100% cert=True  states/nodes=819 0.25s
+     1.0·rho*  cumulative_dp  via cumulative_dp                     q=        556000 closed=   100% cert=True  states/nodes=38079 0.61s
+    1.01·rho*  joint_min      via branch-and-bound                  q=        556000 closed=   100% cert=True  states/nodes=815 0.25s
+    1.01·rho*  cumulative_dp  via cumulative_dp                     q=        556000 closed=   100% cert=True  states/nodes=38079 0.61s
+
+== blocking4 / Example 5, double demand: |U|=9 cols=31 rows=23 (E 23, H 0)
+   z_LP=986842.1053 z_IP=1,194,000.0 L(mu_LP)=986842.1053 rho*_paper=207157.89 rho*_code=414315.79 t_LP=0.00s t_IP=0.04s exact nodes=3497
+     0.0·rho*  joint_min      via branch-and-bound                  q=   986842.1053 closed=     0% cert=False states/nodes=6559 0.63s
+     0.0·rho*  cumulative_dp  via cumulative_dp                     q=   986842.1053 closed=     0% cert=False states/nodes=38079 0.33s
+     0.1·rho*  joint_min      via branch-and-bound                  q=   1,162,443.4 closed=84.767% cert=False states/nodes=749 0.18s
+     0.1·rho*  cumulative_dp  via cumulative_dp                     q=   1,162,443.4 closed=84.767% cert=False states/nodes=38079 0.63s
+    0.25·rho*  joint_min      via branch-and-bound                  q=   1,194,000.0 closed=   100% cert=True  states/nodes=708 0.17s
+    0.25·rho*  cumulative_dp  via cumulative_dp                     q=   1,194,000.0 closed=   100% cert=True  states/nodes=38079 0.65s
+     0.5·rho*  joint_min      via branch-and-bound                  q=   1,194,000.0 closed=   100% cert=True  states/nodes=643 0.16s
+     0.5·rho*  cumulative_dp  via cumulative_dp                     q=   1,194,000.0 closed=   100% cert=True  states/nodes=38079 0.64s
+     1.0·rho*  joint_min      via branch-and-bound                  q=   1,194,000.0 closed=   100% cert=True  states/nodes=576 0.14s
+     1.0·rho*  cumulative_dp  via cumulative_dp                     q=   1,194,000.0 closed=   100% cert=True  states/nodes=38079 0.64s
+    1.01·rho*  joint_min      via branch-and-bound                  q=   1,194,000.0 closed=   100% cert=True  states/nodes=574 0.14s
+    1.01·rho*  cumulative_dp  via cumulative_dp                     q=   1,194,000.0 closed=   100% cert=True  states/nodes=38079 0.63s
