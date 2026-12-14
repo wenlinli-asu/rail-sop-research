@@ -1,0 +1,3 @@
+ex5x1 base (paper: C2 in yard columns, disaggregated forcing, C3 at b, C5 on b-c) z_LP=513,508.24 0.1: 530,174.18 | 0.25: 540,466.35 | 0.5: 551,089.29 | 1.0: 556,000.00
+ex5x1 forcing aggregated per block z_LP=455,702.38 0.1: 516,398.99 | 0.25: 546,563.42 | 0.5: 556,000.00 | 1.0: 556,000.00
+ex5x1 C2 as coupling rows (yard columns = any subset) z_LP=513,508.24 0.1: 530,174.18 | 0.25: 540,466.35 | 0.5: 551,089.29 | 1.0: 556,000.00

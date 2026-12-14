@@ -1,8 +1,13 @@
 # rail-sop-research
 
 Second-order pricing (SOP) and cumulative joint-state optimization for rail blocking, train timetabling and
-integrated railway optimization. This release (`v0.1.0-milestone1`) covers **train timetabling only**. It reuses the
-SOP framework of Prof. Xuesong Simon Zhou unchanged, through pinned git submodules.
+integrated railway optimization. It reuses the SOP framework of Prof. Xuesong Simon Zhou unchanged, through pinned git
+submodules.
+
+| Release | Experiment | Status |
+|---|---|---|
+| `v0.1.0-milestone1` | E0 reproduction of Prof. Zhou's examples; **E1 Train Timetabling** | done |
+| `v0.2.0-milestone2` | **E2 Rail Blocking** (Example 5, public part; see [E2](#e2-rail-blocking-milestone-2)) | done (this release) |
 
 ## Research questions (Milestone 1)
 
@@ -118,6 +123,38 @@ X_UB keeps only plans of cost ≤ UB. At finite ρ a dropped expensive column co
 - Code (`sop/core.py`, `row_term`): ρ_code/2 · r². So **ρ_code = 2 ρ_paper**, converted once in `experiments/sop_lib.py:to_code`.
 - Threshold: ρ*_paper = (z_IP − L(μ))/δ², with δ = 1 for integer data. All grids are stated as ρ/ρ*.
 
+## E2: Rail Blocking (Milestone 2)
+
+Full report: [`docs/milestone2_report.md`](docs/milestone2_report.md). Code and logs: `experiments/E2_blocking/`.
+
+**Benchmark.** Prof. Zhou's four-yard Example 5 at demand ×1 and ×2. It is imported unchanged from upstream `sop/apps/blocking4.py`, not copied.
+
+**DEGH form.**
+- **D:** car flows (block chains) and yards (formation plans, with track capacity inside the yard columns).
+- **E:** none.
+- **G:** forcing rows "flow uses block b − yard builds b ≤ 0", and minimum-volume rows.
+- **H:** handling capacity at yard b and segment capacity on b–c.
+
+**Results** (SOP values from the upstream kernel, `cumulative_dp` / `joint_min`; the CPLEX MIQP column is an independent check of z_AU, not the SOP kernel):
+
+| | z_LP | z_IP | LR at LP duals | SOP 0.1ρ* | SOP 0.5ρ* | SOP 1.0ρ* | ρ_min/ρ* | CPLEX MIQP check |
+|---|---|---|---|---|---|---|---|---|
+| Example 5 ×1 | 513,508.24 | 556,000 | 513,508.24 | 530,174.18 (39.2%) | 551,089.29 (88.4%) | 556,000 (100%) | 0.616 | equal at every point |
+| Example 5 ×2 | 986,842.11 | 1,194,000 | 986,842.11 | 1,162,443.42 (84.8%) | 1,194,000 (100%) | 1,194,000 | 0.166 | equal at every point |
+
+**Certificates:**
+- z_IP is proven by HiGHS, CPLEX and upstream `exact`.
+- LB = UB holds from ρ_min on.
+- Enumerating all 23,040 plans shows a single augmented minimizer at 1.0ρ* and at 1.01ρ*, and it is the feasible optimum (r = 0).
+
+**Joint state.**
+- Upstream `cumulative_dp` has 2, 6, 30, 60, 180, 360, 2,880, 11,520, 23,040 states per stage, 38,079 in all. The last stage holds every one of the 23,040 joint plans: no state ever merges.
+- Mechanism: every forcing row touches one flow and one yard, and a settled row never leaves the state.
+- The manuscript's §6 tree needs equality rows with right-hand side 1, and blocking has none.
+- On a larger internal network the full DP and the grouped DP did not finish. That network's data are not part of this repository; see the report, §8.
+
+![E2 gap closing](experiments/E2_blocking/logs/fig_gap_closing.png)
+
 ## E0: reproduction of Prof. Zhou's examples
 
 `experiments/E0_reproduction/run_e0.py` runs the upstream examples through the unchanged upstream core:
@@ -138,7 +175,7 @@ The VRPTW tools are compiled from the submodule's C++ sources into `experiments/
 
 | Experiment | Command | Tier | Clean-clone test |
 |---|---|---|---|
-| Tests | `python -m pytest -q tests` | standalone | **passed**, 9 tests (25 s) |
+| Tests | `python -m pytest -q tests` | standalone | see the clean-clone report of each release |
 | E0: Prof. Zhou's Python examples | `python experiments/E0_reproduction/run_e0.py` | standalone | **passed** (3.5 min) |
 | E0: upstream `cumstate_ex5.py` (38,079 states) | `(cd upstream/second-order-pricing/experiments && python -I -B cumstate_ex5.py)` | standalone | **passed** (0 s) |
 | E0: VRPTW R112, n = 25 | `bash experiments/E0_reproduction/vrptw/run_r112_macos.sh 25 R112` | standalone (needs a C++17 compiler) | **passed** (3 s) |
@@ -150,6 +187,9 @@ The VRPTW tools are compiled from the submodule's C++ sources into `experiments/
 | results CSV and figures | `python experiments/E1_timetabling/make_results.py` | standalone (matplotlib) | **passed** (3 s) |
 | A1: restricted vs full pool | `python experiments/E1_timetabling/run_a1_fullpool.py` | standalone (`joint_min` cross-check takes most of the time) | **passed** (25.1 min) |
 | CPLEX cross-checks | set `CPLEX_BIN=/path/to/cplex` before E1 / A4 | optional solver | not run (CPLEX absent in the test); the committed logs include it |
+| E2: Example 5 ×1, ×2, every method | `python experiments/E2_blocking/run_e2.py` | standalone; CPLEX rows optional | see below |
+| E2: ρ_min, minimizer census, formulation study | `run_e2_rhomin.py`, `run_e2_minimizers.py`, `run_e2_relax.py`, `run_e2_samerho.py` | standalone | see below |
+| E2: tables and figures | `make_report.py`, `plot_e2.py`, `condense.py` | standalone (matplotlib) | see below |
 | Old prototype LR (24.66), old joint order DP | set `RAIL_LEGACY_IDP=/path/to/prototype/idp` before E1 / A4 | **legacy: not reproducible from this repository** | skipped cleanly (rows say "skipped: legacy code absent") |
 
 "Passed" means the command exited 0 in a fresh clone (`git clone` + `git submodule update --init`, new venv with `requirements.txt`, no CPLEX, no legacy code) and its numbers equal the committed logs.
@@ -173,6 +213,13 @@ python experiments/E1_timetabling/run_a2_minimizers.py
 python experiments/E1_timetabling/explain_case04g.py
 python experiments/E1_timetabling/make_results.py
 python experiments/E1_timetabling/run_a1_fullpool.py   # about 30 min
+python experiments/E2_blocking/run_e2.py                # Example 5 x1, x2 (about 2 min)
+python experiments/E2_blocking/run_e2_rhomin.py
+python experiments/E2_blocking/run_e2_minimizers.py
+python experiments/E2_blocking/run_e2_relax.py
+python experiments/E2_blocking/run_e2_samerho.py
+python experiments/E2_blocking/make_report.py
+python experiments/E2_blocking/plot_e2.py
 ```
 
 Runners overwrite their own files under `experiments/*/logs/` and `results/`. The default solver is HiGHS (`highspy`, and `scipy.optimize.linprog` inside the upstream core); CPLEX is used only if `CPLEX_BIN` is set. Gurobi is not used.
@@ -203,22 +250,31 @@ rail-sop-research/
 │   │   ├── run_e0.py                upstream examples through the upstream core
 │   │   ├── vrptw/run_r112_macos.sh  builds and runs the upstream VRPTW tools (R112, n = 25)
 │   │   └── logs/
-│   └── E1_timetabling/
-│       ├── run_e1.py                case04, case04g: every method
-│       ├── run_e1_orders.py         A-first / B-first schedules
-│       ├── run_e1_opposing.py       A4: case04o, case04og
-│       ├── run_a1_fullpool.py       A1: restricted pool vs full pool
-│       ├── run_a2_minimizers.py     A2: classify every augmented minimizer
-│       ├── explain_case04g.py       LP solution, priced rows, penalty mechanism
-│       ├── make_results.py          results/*.csv and figures
-│       └── logs/                    raw logs (small)
+│   ├── E1_timetabling/
+│   │   ├── run_e1.py                case04, case04g: every method
+│   │   ├── run_e1_orders.py         A-first / B-first schedules
+│   │   ├── run_e1_opposing.py       A4: case04o, case04og
+│   │   ├── run_a1_fullpool.py       A1: restricted pool vs full pool
+│   │   ├── run_a2_minimizers.py     A2: classify every augmented minimizer
+│   │   ├── explain_case04g.py       LP solution, priced rows, penalty mechanism
+│   │   ├── make_results.py          results/*.csv and figures
+│   │   └── logs/                    raw logs (small)
+│   └── E2_blocking/
+│       ├── e2_lib.py                grouped / merged-state DP (adapted from upstream scripts), stage counts, MIQP check
+│       ├── run_e2.py                Example 5 x1, x2: every method
+│       ├── run_e2_rhomin.py         rho_min bisection
+│       ├── run_e2_minimizers.py     every augmented minimizer at 1.0 / 1.01 rho*
+│       ├── run_e2_relax.py, run_e2_samerho.py   formulation study
+│       ├── make_report.py, plot_e2.py, condense.py
+│       └── logs/                    json, csv, md tables, figures
 ├── results/
 │   ├── e1_results.csv               every number with its label
 │   ├── a1_full_pool.csv
 │   └── figures/                     e1_gap_closing.png, e1_space_time_case04g.png
-├── tests/test_milestone1.py
+├── tests/test_milestone1.py, test_milestone2.py
 └── docs/
-    ├── milestone1_report.md         English technical report
+    ├── milestone1_report.md         English technical report (E1)
+    ├── milestone2_report.md         English technical report (E2, Example 5)
     └── 说明.md                      working notes (Chinese), sections 0-7
 ```
 
@@ -231,6 +287,7 @@ rail-sop-research/
 | `adapters/instance.py` | **New code**: a small reader for the prototype's JSON instance format. No prototype code is copied. |
 | `benchmarks/timetabling/case04_two_trains_three_resources.json` | **Our earlier code's benchmark input**, copied unchanged (see the README in that folder). |
 | `experiments/sop_lib.py`, `milp.py`, `E0_reproduction/*`, `E1_timetabling/*`, `tests/` | **New code** (runners, MILP checks, audits, figures). They call the upstream kernel and never reimplement it. |
+| `experiments/E2_blocking/*` | **New code.** `e2_lib.grouped_dp` and `merged_dp` are upstream `experiments/grouped_dp_ex5.py` and `agg_ex5.py` turned into functions (logic unchanged, Example 5 globals made parameters). The benchmark is upstream `sop/apps/blocking4.py`, imported unchanged. `e2_lib.load_internal()` is an optional hook for local, unpublished benchmarks and returns None in this repository. |
 | `[legacy]` rows in `run_e1.py` | **Our earlier private code**, imported read-only only when `RAIL_LEGACY_IDP` is set. Not in this repository. |
 | `docs/说明.md` | Working notes in Chinese (Milestone 1 audit, sections 0-7). |
 | `docs/milestone1_report.md` | English technical report. |
@@ -239,8 +296,8 @@ rail-sop-research/
 
 | Tag | Content | Status |
 |---|---|---|
-| `v0.1.0-milestone1` | E1 Train Timetabling + SOP (this release) | **Done** |
-| `v0.2.0-milestone2` | E2 Rail Blocking | Planned |
+| `v0.1.0-milestone1` | E1 Train Timetabling + SOP | **Done** |
+| `v0.2.0-milestone2` | E2 Rail Blocking (Example 5) | **Done** |
 | `v0.3.0-milestone3` | E3 Integrated Blocking and Timetabling | Planned |
 | `v0.4.0` | Zones, grouping and state merging | Planned |
 
@@ -251,4 +308,5 @@ rail-sop-research/
 - **Restricted pool.** The full-pool check (A1) is done for case04g only. Larger instances need the same check, or a minimization over the full pool.
 - **Joint state.** `cumulative_dp` has no state cap. Its state count grows with the product of the trains' column counts and does not depend on (μ, ρ).
 - **Legacy tier.** The 24.66 LR and the old joint order DP need our earlier private code and cannot be reproduced from this repository.
+- **E2 scale.** Example 5 has 23,040 joint plans. The cumulative-state DP keeps settled rows in its state, so it does not scale to larger blocking networks as is (report §8).
 - **Licence.** No licence has been chosen for this repository yet. The upstream submodules keep their own licences: second-order-pricing is marked MIT / CC BY 4.0 "placeholder, to be confirmed by the author", and sop-vrptw-routeopt is GPL-3.0.

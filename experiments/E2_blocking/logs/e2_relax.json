@@ -1,0 +1,404 @@
+[
+ {
+  "bench": "ex5x1",
+  "variant": "base (paper: C2 in yard columns, disaggregated forcing, C3 at b, C5 on b-c)",
+  "group": "same integer set",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 23,
+  "z_LP": 513508.24175824167,
+  "L_mu": 513508.24175824167,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 42491.75824175833,
+  "points": [
+   {
+    "q": 530174.1758241758,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.7144930362701416,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 4249.175824175833,
+    "rho_code": 8498.351648351667,
+    "closed_pct": 39.22156850067899,
+    "grouped_q": 530174.1758241758,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   },
+   {
+    "q": 551089.2857142857,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.6222591400146484,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 21245.879120879166,
+    "rho_code": 42491.75824175833,
+    "closed_pct": 88.44313700135767,
+    "grouped_q": 551089.2857142857,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.6379897594451904,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 42916.675824175916,
+    "rho_code": 85833.35164835183,
+    "closed_pct": 99.99999999999999,
+    "grouped_q": 556000.0,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 2.584094762802124
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "forcing aggregated per block",
+  "group": "same integer set",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 14,
+  "z_LP": 455702.38095238095,
+  "L_mu": 455702.38095238083,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 100297.61904761917,
+  "points": [
+   {
+    "q": 545970.2380952381,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.39926910400390625,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 10029.761904761917,
+    "rho_code": 20059.523809523835,
+    "closed_pct": 90.00000000000001,
+    "grouped_q": 545970.2380952381,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.44291090965270996,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 50148.809523809585,
+    "rho_code": 100297.61904761917,
+    "closed_pct": 100.0,
+    "grouped_q": 556000.0,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.4343760013580322,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 101300.59523809537,
+    "rho_code": 202601.19047619074,
+    "closed_pct": 100.0,
+    "grouped_q": 556000.0,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 1.6777331829071045
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "C2 as coupling rows (yard columns = any subset)",
+  "group": "same integer set",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 26,
+  "z_LP": 513508.24175824167,
+  "L_mu": 513508.2417582418,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 42491.758241758216,
+  "points": [
+   {
+    "q": 530174.1758241758,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.7074220180511475,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 4249.175824175822,
+    "rho_code": 8498.351648351643,
+    "closed_pct": 39.22156850067899,
+    "grouped_q": 530174.1758241758,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   },
+   {
+    "q": 551089.2857142857,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.719332218170166,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 21245.879120879108,
+    "rho_code": 42491.758241758216,
+    "closed_pct": 88.44313700135767,
+    "grouped_q": 551089.2857142857,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.7234828472137451,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 42916.6758241758,
+    "rho_code": 85833.3516483516,
+    "closed_pct": 99.99999999999999,
+    "grouped_q": 556000.0,
+    "grouped_states": [
+     354,
+     1815
+    ]
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 2.833099842071533
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "C3 handling relaxed",
+  "group": "relaxation (different integer problem)",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 22,
+  "z_LP": 513508.24175824167,
+  "L_mu": 513508.2417582418,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 42491.758241758216,
+  "points": [
+   {
+    "q": 530174.1758241758,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5954289436340332,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 4249.175824175822,
+    "rho_code": 8498.351648351643,
+    "closed_pct": 39.22156850067899
+   },
+   {
+    "q": 551089.2857142857,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.6023292541503906,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 21245.879120879108,
+    "rho_code": 42491.758241758216,
+    "closed_pct": 88.44313700135767
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.6039242744445801,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 42916.6758241758,
+    "rho_code": 85833.3516483516,
+    "closed_pct": 99.99999999999999
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 2.3330907821655273
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "C2 tracks relaxed",
+  "group": "relaxation (different integer problem)",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 23,
+  "z_LP": 513508.24175824167,
+  "L_mu": 513508.24175824167,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 42491.75824175833,
+  "points": [
+   {
+    "q": 530174.1758241758,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.6463909149169922,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 4249.175824175833,
+    "rho_code": 8498.351648351667,
+    "closed_pct": 39.22156850067899
+   },
+   {
+    "q": 551089.2857142857,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.6267101764678955,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 21245.879120879166,
+    "rho_code": 42491.75824175833,
+    "closed_pct": 88.44313700135767
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.620790958404541,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 42916.675824175916,
+    "rho_code": 85833.35164835183,
+    "closed_pct": 99.99999999999999
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 2.434164047241211
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "C3 and C2 relaxed",
+  "group": "relaxation (different integer problem)",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 22,
+  "z_LP": 513508.24175824167,
+  "L_mu": 513508.2417582418,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 42491.758241758216,
+  "points": [
+   {
+    "q": 530174.1758241758,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5873870849609375,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 4249.175824175822,
+    "rho_code": 8498.351648351643,
+    "closed_pct": 39.22156850067899
+   },
+   {
+    "q": 551089.2857142857,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5972230434417725,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 21245.879120879108,
+    "rho_code": 42491.758241758216,
+    "closed_pct": 88.44313700135767
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5902760028839111,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 42916.6758241758,
+    "rho_code": 85833.3516483516,
+    "closed_pct": 99.99999999999999
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 2.3049798011779785
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "C5 segment relaxed",
+  "group": "relaxation (different integer problem)",
+  "subunits": 9,
+  "columns": 31,
+  "rows": 22,
+  "z_LP": 513508.24175824167,
+  "L_mu": 513508.24175824167,
+  "z_IP": 556000.0,
+  "ip_status": "Optimal",
+  "ip_bound": 556000.0,
+  "rho_star_paper": 42491.75824175833,
+  "points": [
+   {
+    "q": 530174.1758241758,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5848503112792969,
+    "valid_lb": true,
+    "frac": 0.1,
+    "rho_paper": 4249.175824175833,
+    "rho_code": 8498.351648351667,
+    "closed_pct": 39.22156850067899
+   },
+   {
+    "q": 551089.2857142857,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5871789455413818,
+    "valid_lb": true,
+    "frac": 0.5,
+    "rho_paper": 21245.879120879166,
+    "rho_code": 42491.75824175833,
+    "closed_pct": 88.44313700135767
+   },
+   {
+    "q": 556000.0,
+    "how": "upstream cumulative_dp",
+    "states": 38079,
+    "secs": 0.5874321460723877,
+    "valid_lb": true,
+    "frac": 1.01,
+    "rho_paper": 42916.675824175916,
+    "rho_code": 85833.35164835183,
+    "closed_pct": 99.99999999999999
+   }
+  ],
+  "dp_states_total": 38079,
+  "secs": 2.3270490169525146
+ }
+]

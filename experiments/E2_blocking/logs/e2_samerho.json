@@ -1,0 +1,95 @@
+[
+ {
+  "bench": "ex5x1",
+  "variant": "base (paper: C2 in yard columns, disaggregated forcing, C3 at b, C5 on b-c)",
+  "z_LP": 513508.24175824167,
+  "points": [
+   {
+    "rho_paper": 4249.175824175833,
+    "frac_of_base_rho_star": 0.1,
+    "z_AU": 530174.1758241758,
+    "closed_pct_of_base_gap": 39.22156850067899
+   },
+   {
+    "rho_paper": 10622.939560439583,
+    "frac_of_base_rho_star": 0.25,
+    "z_AU": 540466.3461538461,
+    "closed_pct_of_base_gap": 63.44313700135775
+   },
+   {
+    "rho_paper": 21245.879120879166,
+    "frac_of_base_rho_star": 0.5,
+    "z_AU": 551089.2857142857,
+    "closed_pct_of_base_gap": 88.44313700135767
+   },
+   {
+    "rho_paper": 42491.75824175833,
+    "frac_of_base_rho_star": 1.0,
+    "z_AU": 556000.0,
+    "closed_pct_of_base_gap": 99.99999999999999
+   }
+  ]
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "forcing aggregated per block",
+  "z_LP": 455702.38095238095,
+  "points": [
+   {
+    "rho_paper": 4249.175824175833,
+    "frac_of_base_rho_star": 0.1,
+    "z_AU": 516398.9926739927,
+    "closed_pct_of_base_gap": 6.803086140385173
+   },
+   {
+    "rho_paper": 10622.939560439583,
+    "frac_of_base_rho_star": 0.25,
+    "z_AU": 546563.4157509158,
+    "closed_pct_of_base_gap": 77.79196569039469
+   },
+   {
+    "rho_paper": 21245.879120879166,
+    "frac_of_base_rho_star": 0.5,
+    "z_AU": 556000.0,
+    "closed_pct_of_base_gap": 99.99999999999999
+   },
+   {
+    "rho_paper": 42491.75824175833,
+    "frac_of_base_rho_star": 1.0,
+    "z_AU": 556000.0,
+    "closed_pct_of_base_gap": 99.99999999999999
+   }
+  ]
+ },
+ {
+  "bench": "ex5x1",
+  "variant": "C2 as coupling rows (yard columns = any subset)",
+  "z_LP": 513508.24175824167,
+  "points": [
+   {
+    "rho_paper": 4249.175824175833,
+    "frac_of_base_rho_star": 0.1,
+    "z_AU": 530174.1758241758,
+    "closed_pct_of_base_gap": 39.22156850067899
+   },
+   {
+    "rho_paper": 10622.939560439583,
+    "frac_of_base_rho_star": 0.25,
+    "z_AU": 540466.3461538461,
+    "closed_pct_of_base_gap": 63.44313700135775
+   },
+   {
+    "rho_paper": 21245.879120879166,
+    "frac_of_base_rho_star": 0.5,
+    "z_AU": 551089.2857142858,
+    "closed_pct_of_base_gap": 88.44313700135795
+   },
+   {
+    "rho_paper": 42491.75824175833,
+    "frac_of_base_rho_star": 1.0,
+    "z_AU": 556000.0,
+    "closed_pct_of_base_gap": 99.99999999999999
+   }
+  ]
+ }
+]

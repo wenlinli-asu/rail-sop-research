@@ -1,0 +1,116 @@
+{
+ "ex5x1": {
+  "z_LP": 513508.24175824167,
+  "z_IP": 556000.0,
+  "rho_star_paper": 42491.75824175833,
+  "1.0": {
+   "z_AU": 556000.0,
+   "next_best": 572335.1648351649,
+   "plans_evaluated": 23040,
+   "minimizers": [
+    {
+     "names": [
+      "ab:ab",
+      "ac:ab+bc",
+      "ad:ab+bc+cd",
+      "bc:bc",
+      "bd:bc+cd",
+      "cd:cd",
+      "a:ab",
+      "b:bc",
+      "c:cd"
+     ],
+     "cost": 556000.0,
+     "feasible": true
+    }
+   ],
+   "lb_equals_ub": true,
+   "all_zero_residual": true,
+   "secs": 0.6600022315979004,
+   "how": "enumeration of every joint plan, upstream core.al_value"
+  },
+  "1.01": {
+   "z_AU": 556000.0,
+   "next_best": 572760.0824175825,
+   "plans_evaluated": 23040,
+   "minimizers": [
+    {
+     "names": [
+      "ab:ab",
+      "ac:ab+bc",
+      "ad:ab+bc+cd",
+      "bc:bc",
+      "bd:bc+cd",
+      "cd:cd",
+      "a:ab",
+      "b:bc",
+      "c:cd"
+     ],
+     "cost": 556000.0,
+     "feasible": true
+    }
+   ],
+   "lb_equals_ub": true,
+   "all_zero_residual": true,
+   "secs": 0.6560139656066895,
+   "how": "enumeration of every joint plan, upstream core.al_value"
+  }
+ },
+ "ex5x2": {
+  "z_LP": 986842.1052631579,
+  "z_IP": 1194000.0,
+  "rho_star_paper": 207157.89473684202,
+  "1.0": {
+   "z_AU": 1194000.0,
+   "next_best": 1258000.0,
+   "plans_evaluated": 23040,
+   "minimizers": [
+    {
+     "names": [
+      "ab:ab",
+      "ac:unserved",
+      "ad:ab+bd",
+      "bc:unserved",
+      "bd:bd",
+      "cd:unserved",
+      "a:ab",
+      "b:bd",
+      "c:none"
+     ],
+     "cost": 1194000.0,
+     "feasible": true
+    }
+   ],
+   "lb_equals_ub": true,
+   "all_zero_residual": true,
+   "secs": 0.674997091293335,
+   "how": "enumeration of every joint plan, upstream core.al_value"
+  },
+  "1.01": {
+   "z_AU": 1194000.0,
+   "next_best": 1258000.0,
+   "plans_evaluated": 23040,
+   "minimizers": [
+    {
+     "names": [
+      "ab:ab",
+      "ac:unserved",
+      "ad:ab+bd",
+      "bc:unserved",
+      "bd:bd",
+      "cd:unserved",
+      "a:ab",
+      "b:bd",
+      "c:none"
+     ],
+     "cost": 1194000.0,
+     "feasible": true
+    }
+   ],
+   "lb_equals_ub": true,
+   "all_zero_residual": true,
+   "secs": 0.674609899520874,
+   "how": "enumeration of every joint plan, upstream core.al_value"
+  }
+ }
+}

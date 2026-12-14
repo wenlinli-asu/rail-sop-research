@@ -1,0 +1,121 @@
+bench,method,rho_frac,closed_pct
+ex5x1,SOP upstream cumulative_dp,0.0,2.7397153387860724e-13
+ex5x1,SOP upstream joint_min (B&B),0.0,2.7397153387860724e-13
+ex5x1,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.0,-2.7397153387860724e-13
+ex5x1,z_AU value check: CPLEX MIQP (best bound),0.0,-2.7397153387860724e-13
+ex5x1,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.0,0.0
+ex5x1,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.0,0.0
+ex5x1,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.0,0.0
+ex5x1,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.0,0.0
+ex5x1,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.0,0.0
+ex5x1,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.0,0.0
+ex5x1,SOP upstream cumulative_dp,0.1,39.22156850067899
+ex5x1,SOP upstream joint_min (B&B),0.1,39.22156850067899
+ex5x1,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.1,39.22156850067899
+ex5x1,z_AU value check: CPLEX MIQP (best bound),0.1,39.22156850067899
+ex5x1,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.1,39.22156850067899
+ex5x1,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.1,39.22156850067899
+ex5x1,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.1,39.22156850067899
+ex5x1,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.1,29.221568500679016
+ex5x1,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.1,0.0
+ex5x1,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.1,0.0
+ex5x1,SOP upstream cumulative_dp,0.25,63.44313700135775
+ex5x1,SOP upstream joint_min (B&B),0.25,63.44313700135775
+ex5x1,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.25,63.44313700135775
+ex5x1,z_AU value check: CPLEX MIQP (best bound),0.25,63.44313700135775
+ex5x1,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.25,63.44313700135802
+ex5x1,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.25,63.44313700135802
+ex5x1,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.25,63.44313700135802
+ex5x1,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.25,38.44313700135781
+ex5x1,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.25,0.0
+ex5x1,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.25,0.0
+ex5x1,SOP upstream cumulative_dp,0.5,88.44313700135767
+ex5x1,SOP upstream joint_min (B&B),0.5,88.44313700135767
+ex5x1,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.5,88.44313700135767
+ex5x1,z_AU value check: CPLEX MIQP (best bound),0.5,88.44313700135767
+ex5x1,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.5,88.44313700135795
+ex5x1,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.5,88.44313700135795
+ex5x1,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.5,88.44313700135795
+ex5x1,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.5,38.44313700135781
+ex5x1,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.5,0.0
+ex5x1,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.5,0.0
+ex5x1,SOP upstream cumulative_dp,1.0,99.99999999999999
+ex5x1,SOP upstream joint_min (B&B),1.0,99.99999999999999
+ex5x1,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),1.0,99.99999999999999
+ex5x1,z_AU value check: CPLEX MIQP (best bound),1.0,99.99999999999999
+ex5x1,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),1.0,99.99999999999999
+ex5x1,SOP merged-state DP: width 2 (upstream agg_ex5 logic),1.0,99.99999999999999
+ex5x1,SOP merged-state DP: width 4 (upstream agg_ex5 logic),1.0,96.1078425033944
+ex5x1,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",1.0,38.44313700135781
+ex5x1,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",1.0,0.0
+ex5x1,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),1.0,0.0
+ex5x1,SOP upstream cumulative_dp,1.01,99.99999999999999
+ex5x1,SOP upstream joint_min (B&B),1.01,99.99999999999999
+ex5x1,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),1.01,99.99999999999999
+ex5x1,z_AU value check: CPLEX MIQP (best bound),1.01,99.99999999999999
+ex5x1,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),1.01,99.99999999999999
+ex5x1,SOP merged-state DP: width 2 (upstream agg_ex5 logic),1.01,99.99999999999999
+ex5x1,SOP merged-state DP: width 4 (upstream agg_ex5 logic),1.01,96.1078425033944
+ex5x1,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",1.01,38.44313700135781
+ex5x1,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",1.01,0.0
+ex5x1,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),1.01,0.0
+ex5x2,SOP upstream cumulative_dp,0.0,0.0
+ex5x2,SOP upstream joint_min (B&B),0.0,0.0
+ex5x2,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.0,-5.619642059735165e-14
+ex5x2,z_AU value check: CPLEX MIQP (best bound),0.0,5.619642059735165e-14
+ex5x2,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.0,1.123928411947033e-13
+ex5x2,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.0,1.123928411947033e-13
+ex5x2,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.0,1.123928411947033e-13
+ex5x2,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.0,1.123928411947033e-13
+ex5x2,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.0,1.123928411947033e-13
+ex5x2,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.0,1.123928411947033e-13
+ex5x2,SOP upstream cumulative_dp,0.1,84.7668953252032
+ex5x2,SOP upstream joint_min (B&B),0.1,84.7668953252032
+ex5x2,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.1,84.7668953252032
+ex5x2,z_AU value check: CPLEX MIQP (best bound),0.1,84.7668953252032
+ex5x2,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.1,84.76689532520342
+ex5x2,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.1,84.76689532520342
+ex5x2,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.1,84.76689532520342
+ex5x2,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.1,84.76689532520342
+ex5x2,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.1,26.631732723577297
+ex5x2,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.1,1.123928411947033e-13
+ex5x2,SOP upstream cumulative_dp,0.25,100.0
+ex5x2,SOP upstream joint_min (B&B),0.25,100.0
+ex5x2,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.25,100.0
+ex5x2,z_AU value check: CPLEX MIQP (best bound),0.25,100.0
+ex5x2,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.25,100.00000000000021
+ex5x2,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.25,100.00000000000021
+ex5x2,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.25,100.00000000000021
+ex5x2,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.25,100.00000000000021
+ex5x2,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.25,33.26346544715448
+ex5x2,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.25,1.123928411947033e-13
+ex5x2,SOP upstream cumulative_dp,0.5,100.0
+ex5x2,SOP upstream joint_min (B&B),0.5,100.0
+ex5x2,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),0.5,100.0
+ex5x2,z_AU value check: CPLEX MIQP (best bound),0.5,100.0
+ex5x2,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),0.5,100.00000000000021
+ex5x2,SOP merged-state DP: width 2 (upstream agg_ex5 logic),0.5,100.00000000000021
+ex5x2,SOP merged-state DP: width 4 (upstream agg_ex5 logic),0.5,100.00000000000021
+ex5x2,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",0.5,100.00000000000021
+ex5x2,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",0.5,33.26346544715448
+ex5x2,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),0.5,1.123928411947033e-13
+ex5x2,SOP upstream cumulative_dp,1.0,100.0
+ex5x2,SOP upstream joint_min (B&B),1.0,100.0
+ex5x2,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),1.0,100.0
+ex5x2,z_AU value check: CPLEX MIQP (best bound),1.0,100.0
+ex5x2,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),1.0,100.00000000000021
+ex5x2,SOP merged-state DP: width 2 (upstream agg_ex5 logic),1.0,100.00000000000021
+ex5x2,SOP merged-state DP: width 4 (upstream agg_ex5 logic),1.0,100.00000000000021
+ex5x2,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",1.0,100.00000000000021
+ex5x2,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",1.0,33.26346544715448
+ex5x2,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),1.0,1.123928411947033e-13
+ex5x2,SOP upstream cumulative_dp,1.01,100.0
+ex5x2,SOP upstream joint_min (B&B),1.01,100.0
+ex5x2,SOP grouped two-level DP (upstream grouped_dp_ex5 logic),1.01,100.0
+ex5x2,z_AU value check: CPLEX MIQP (best bound),1.01,100.0
+ex5x2,SOP merged-state DP: exact (every state) (upstream agg_ex5 logic),1.01,100.00000000000021
+ex5x2,SOP merged-state DP: width 2 (upstream agg_ex5 logic),1.01,100.00000000000021
+ex5x2,SOP merged-state DP: width 4 (upstream agg_ex5 logic),1.01,100.00000000000021
+ex5x2,"SOP merged-state DP: keep volume/capacity rows, merge forcing rows (upstream agg_ex5 logic)",1.01,100.00000000000021
+ex5x2,"SOP merged-state DP: sum by row kind (forcing, min-volume, each capacity row) (upstream agg_ex5 logic)",1.01,33.26346544715448
+ex5x2,SOP merged-state DP: merge all (one cell per stage) (upstream agg_ex5 logic),1.01,1.123928411947033e-13
