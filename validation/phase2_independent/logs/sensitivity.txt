@@ -1,0 +1,108 @@
+A. Phase 1 model (one waiting place) + arrival headway g
+  places 1, g=0                                              LP 20.0  IP 30.0  gap 10.0
+  places 1, g=1                                              LP 20.0  IP 30.0  gap 10.0
+  places 1, g=2                                              LP 20.0  IP 30.0  gap 10.0
+  places 1, g=5                                              LP 20.0  IP 30.0  gap 10.0 *
+  places 1, g=9                                              LP 20.0  IP 30.0  gap 10.0
+  places 1, g=10                                             LP 20.0  IP 30.0  gap 10.0 *
+  places 1, g=12                                             LP 20.0  IP 30.0  gap 10.0
+  places 1, g=15                                             LP 20.0  IP 30.0  gap 10.0
+  places 1, g=20                                             LP 20.0  IP 30.0  gap 10.0
+B. Zhou-Zhong 2007 model: no station track limit, arrival headway g (they note g >= h = 10 is typical)
+  no place limit, g=0                                        LP 20.0  IP 20.0  gap 0.0 *
+  no place limit, g=1                                        LP 20.0  IP 21.0  gap 1.0
+  no place limit, g=2                                        LP 20.0  IP 22.0  gap 2.0
+  no place limit, g=5                                        LP 20.0  IP 25.0  gap 5.0 *
+  no place limit, g=9                                        LP 20.0  IP 29.0  gap 9.0
+  no place limit, g=10                                       LP 20.0  IP 30.0  gap 10.0 *
+  no place limit, g=12                                       LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=15                                       LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=20                                       LP 20.0  IP 30.0  gap 10.0
+C. opposing departures separated too (Type I + II)
+  places 1, g_arr=g_dep=1                                    LP 20.0  IP 30.0  gap 10.0
+  no place limit, g_arr=g_dep=1                              LP 20.0  IP 21.0  gap 1.0
+  places 1, g_arr=g_dep=5                                    LP 20.0  IP 30.0  gap 10.0
+  no place limit, g_arr=g_dep=5                              LP 20.0  IP 25.0  gap 5.0
+  places 1, g_arr=g_dep=10                                   LP 20.0  IP 30.0  gap 10.0 *
+  no place limit, g_arr=g_dep=10                             LP 20.0  IP 30.0  gap 10.0
+  places 1, Type II only, g_dep=1                            LP 20.0  IP 30.0  gap 10.0
+  no place limit, Type II only, g_dep=1                      LP 20.0  IP 21.0  gap 1.0
+  places 1, Type II only, g_dep=5                            LP 20.0  IP 30.0  gap 10.0
+  no place limit, Type II only, g_dep=5                      LP 20.0  IP 25.0  gap 5.0
+  places 1, Type II only, g_dep=10                           LP 20.0  IP 30.0  gap 10.0
+  no place limit, Type II only, g_dep=10                     LP 20.0  IP 30.0  gap 10.0
+D. tracks instead of waiting places: a through train also needs a track (for 1 minute)
+  1 track(s) in all at X and Y, either may hold a train, g=0 LP 20.0  IP None  gap None
+  1 track(s) in all at X and Y, either may hold a train, g=10 LP 20.0  IP None  gap None
+  2 track(s) in all at X and Y, either may hold a train, g=0 LP 20.0  IP 20  gap 0.0
+  2 track(s) in all at X and Y, either may hold a train, g=10 LP 20.0  IP 30  gap 10.0
+E. clearance: post-exit h (start separation 10+h). h=0 is the reading 'ten minutes entry to entry'
+  places 1, g=0, h=0                                         LP 0.0  IP 0.0  gap 0.0
+  no place limit, g=h=0                                      LP 0.0  IP 0.0  gap 0.0
+  places 1, g=0, h=1                                         LP 3.0  IP 3.0  gap 0.0
+  no place limit, g=h=1                                      LP 3.0  IP 3.0  gap 0.0
+  places 1, g=0, h=2                                         LP 6.0  IP 6.0  gap 0.0
+  no place limit, g=h=2                                      LP 6.0  IP 6.0  gap 0.0
+  places 1, g=0, h=5                                         LP 12.5  IP 15.0  gap 2.5
+  no place limit, g=h=5                                      LP 15.0  IP 15.0  gap 0.0
+  places 1, g=0, h=8                                         LP 17.0  IP 24.0  gap 7.0
+  no place limit, g=h=8                                      LP 18.0  IP 24.0  gap 6.0
+  places 1, g=0, h=10                                        LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=h=10                                     LP 20.0  IP 30.0  gap 10.0
+F. their case-study ratio g=3, h=2
+  places 1, h=2, g=3                                         LP 7.0  IP 8.0  gap 1.0 *
+  no place limit, h=2, g=3                                   LP 7.0  IP 8.0  gap 1.0 *
+G. west release d: Phase 1 model | Zhou-Zhong g=10
+  places 1, g=0, d=0                                         LP 20.0  IP 20.0  gap 0.0
+  no place limit, g=10, d=0                                  LP 20.0  IP 20.0  gap 0.0
+  places 1, g=0, d=1                                         LP 20.0  IP 21.0  gap 1.0
+  no place limit, g=10, d=1                                  LP 20.0  IP 21.0  gap 1.0
+  places 1, g=0, d=2                                         LP 20.0  IP 22.0  gap 2.0
+  no place limit, g=10, d=2                                  LP 20.0  IP 22.0  gap 2.0
+  places 1, g=0, d=3                                         LP 20.0  IP 23.0  gap 3.0
+  no place limit, g=10, d=3                                  LP 20.0  IP 23.0  gap 3.0
+  places 1, g=0, d=4                                         LP 20.0  IP 24.0  gap 4.0
+  no place limit, g=10, d=4                                  LP 20.0  IP 24.0  gap 4.0
+  places 1, g=0, d=5                                         LP 20.0  IP 25.0  gap 5.0
+  no place limit, g=10, d=5                                  LP 20.0  IP 25.0  gap 5.0
+  places 1, g=0, d=6                                         LP 20.0  IP 26.0  gap 6.0
+  no place limit, g=10, d=6                                  LP 20.0  IP 26.0  gap 6.0
+  places 1, g=0, d=7                                         LP 20.0  IP 27.0  gap 7.0
+  no place limit, g=10, d=7                                  LP 20.0  IP 27.0  gap 7.0
+  places 1, g=0, d=8                                         LP 20.0  IP 28.0  gap 8.0
+  no place limit, g=10, d=8                                  LP 20.0  IP 28.0  gap 8.0
+  places 1, g=0, d=9                                         LP 20.0  IP 29.0  gap 9.0
+  no place limit, g=10, d=9                                  LP 20.0  IP 29.0  gap 9.0
+  places 1, g=0, d=10                                        LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=10, d=10                                 LP 20.0  IP 30.0  gap 10.0
+  places 1, g=0, d=11                                        LP 29.0  IP 29.0  gap 0.0
+  no place limit, g=10, d=11                                 LP 29.0  IP 29.0  gap 0.0
+  places 1, g=0, d=12                                        LP 28.0  IP 28.0  gap 0.0
+  no place limit, g=10, d=12                                 LP 28.0  IP 28.0  gap 0.0
+  places 1, g=0, d=13                                        LP 27.0  IP 27.0  gap 0.0
+  no place limit, g=10, d=13                                 LP 27.0  IP 27.0  gap 0.0
+  places 1, g=0, d=14                                        LP 26.0  IP 26.0  gap 0.0
+  no place limit, g=10, d=14                                 LP 26.0  IP 26.0  gap 0.0
+  places 1, g=0, d=15                                        LP 25.0  IP 25.0  gap 0.0
+  no place limit, g=10, d=15                                 LP 25.0  IP 25.0  gap 0.0
+  places 1, g=0, d=16                                        LP 24.0  IP 24.0  gap 0.0
+  no place limit, g=10, d=16                                 LP 24.0  IP 24.0  gap 0.0
+  places 1, g=0, d=17                                        LP 23.0  IP 23.0  gap 0.0
+  no place limit, g=10, d=17                                 LP 23.0  IP 23.0  gap 0.0
+  places 1, g=0, d=18                                        LP 22.0  IP 22.0  gap 0.0
+  no place limit, g=10, d=18                                 LP 22.0  IP 22.0  gap 0.0
+  places 1, g=0, d=19                                        LP 21.0  IP 21.0  gap 0.0
+  no place limit, g=10, d=19                                 LP 21.0  IP 21.0  gap 0.0
+  places 1, g=0, d=20                                        LP 20.0  IP 20.0  gap 0.0
+  no place limit, g=10, d=20                                 LP 20.0  IP 20.0  gap 0.0
+H. horizon
+  places 1, g=0, T=50                                        LP 30.0  IP 30.0  gap 0.0
+  no place limit, g=10, T=50                                 LP 30.0  IP 30.0  gap 0.0
+  places 1, g=0, T=60                                        LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=10, T=60                                 LP 20.0  IP 30.0  gap 10.0
+  places 1, g=0, T=70                                        LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=10, T=70                                 LP 20.0  IP 30.0  gap 10.0
+  places 1, g=0, T=90                                        LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=10, T=90                                 LP 20.0  IP 30.0  gap 10.0
+  places 1, g=0, T=120                                       LP 20.0  IP 30.0  gap 10.0
+  no place limit, g=10, T=120                                LP 20.0  IP 30.0  gap 10.0

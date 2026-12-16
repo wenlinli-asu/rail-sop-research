@@ -1,0 +1,82 @@
+
+Welcome to IBM(R) ILOG(R) CPLEX(R) Interactive Optimizer 22.2.0.0
+  with Simplex, Mixed Integer & Barrier Optimizers
+5725-A06 5725-A29 5724-Y48 5724-Y49 5724-Y54 5724-Y55 5655-Y21
+Copyright IBM Corp. 1988, 2026.  All Rights Reserved.
+
+Type 'help' for a list of available commands.
+Type 'help' followed by a command name for more
+information on commands.
+
+CPLEX> Logfile 'cplex.log' closed.
+CPLEX> New value for default parallel thread count: 1
+CPLEX> Problem 'm.lp' read.
+Read time = 0.00 sec. (0.22 ticks)
+CPLEX> Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Threads                                 1
+Tried aggregator 1 time.
+MIP Presolve eliminated 255 rows and 69 columns.
+MIP Presolve modified 1836 coefficients.
+Reduced MIP has 151 rows, 87 columns, and 2550 nonzeros.
+Reduced MIP has 87 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (8.73 ticks)
+Found incumbent of value 50.000000 after 0.01 sec. (12.14 ticks)
+Probing changed sense of 2 constraints.
+Probing time = 0.00 sec. (2.35 ticks)
+Tried aggregator 1 time.
+MIP Presolve eliminated 82 rows and 28 columns.
+MIP Presolve modified 127 coefficients.
+Reduced MIP has 69 rows, 59 columns, and 984 nonzeros.
+Reduced MIP has 59 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (2.34 ticks)
+Probing fixed 9 vars, tightened 0 bounds.
+Probing time = 0.00 sec. (0.62 ticks)
+Tried aggregator 1 time.
+MIP Presolve eliminated 37 rows and 28 columns.
+MIP Presolve modified 4 coefficients.
+Reduced MIP has 32 rows, 31 columns, and 221 nonzeros.
+Reduced MIP has 31 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.45 ticks)
+Probing time = 0.00 sec. (0.09 ticks)
+Tried aggregator 1 time.
+MIP Presolve eliminated 18 rows and 18 columns.
+Reduced MIP has 14 rows, 13 columns, and 41 nonzeros.
+Reduced MIP has 13 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.10 ticks)
+Probing time = 0.00 sec. (0.02 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 14 rows, 13 columns, and 41 nonzeros.
+Reduced MIP has 13 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.03 ticks)
+Probing time = 0.00 sec. (0.02 ticks)
+Clique table members: 35.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 0.00 sec. (0.03 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           50.0000        0.0000           100.00%
+      0     0       25.0000     8       50.0000       25.0000        6   50.00%
+*     0+    0                           30.0000       25.0000            16.67%
+      0     0        cutoff             30.0000       25.0000        6   16.67%
+Elapsed time = 0.01 sec. (18.74 ticks, tree = 0.01 MB, solutions = 2)
+
+Root node processing (before b&c):
+  Real time             =    0.01 sec. (18.74 ticks)
+Sequential b&c:
+  Real time             =    0.00 sec. (0.00 ticks)
+                          ------------
+Total (root+branch&cut) =    0.01 sec. (18.74 ticks)
+
+Solution pool: 2 solutions saved.
+
+MIP - Integer optimal solution:  Objective =  3.0000000000e+01
+Solution time =    0.01 sec.  Iterations = 6  Nodes = 0
+Deterministic time = 18.74 ticks  (1875.22 ticks/sec)
+
+CPLEX> MIP - Integer optimal solution:  Objective =  3.0000000000e+01
+CPLEX> 

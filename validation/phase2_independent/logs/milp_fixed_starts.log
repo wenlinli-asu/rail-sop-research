@@ -1,0 +1,42 @@
+MIP has 432 rows; 106 cols; 10932 nonzeros; 106 integer variables (106 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+432 rows, 106 cols, 10932 nonzeros 0s
+363 rows, 94 cols, 9549 nonzeros 0s
+236 rows, 94 cols, 4409 nonzeros 0s
+73 rows, 43 cols, 592 nonzeros 0s
+32 rows, 23 cols, 348 nonzeros 0s
+21 rows, 22 cols, 251 nonzeros 0s
+Presolve reductions: rows 0(-432); columns 0(-106); nonzeros 0(-10932) - Reduced to empty
+Presolve: Optimal
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   30              30                 0.00%        0      0      0         0     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      30
+  Dual bound        30
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0.01
+  Solution status   feasible
+                    30 (objective)
+  Timing            0.01
+                    0.01 (Presolve)
+                    0.00 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     0

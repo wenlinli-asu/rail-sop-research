@@ -1,0 +1,11 @@
+one_train     {'z': 0, 'n_feasible': 5456, 'states': 4195, 'peak': 141, 'schedule': {'E': [0, 10, 20]}}  0.0s
+simultaneous  {'z': 20, 'n_feasible': 20020, 'states': 67782, 'peak': 3101, 'schedule': {'E': [0, 30, 40], 'W': [0, 10, 20]}}  0.3s
+offset5       {'z': 25, 'n_feasible': 7399, 'states': 57337, 'peak': 2996, 'schedule': {'E': [5, 35, 45], 'W': [5, 15, 25]}}  0.2s
+meet10        {'z': 30, 'n_feasible': 5028, 'states': 45542, 'peak': 2916, 'schedule': {'E': [0, 10, 40], 'W': [20, 30, 40]}}  0.2s
+offset20      {'z': 20, 'n_feasible': 5005, 'states': 21220, 'peak': 1351, 'schedule': {'E': [0, 10, 40], 'W': [20, 30, 40]}}  0.1s
+extra_X       {'z': 30, 'n_feasible': 5457, 'states': 46573, 'peak': 2916, 'schedule': {'E': [0, 10, 40], 'W': [20, 30, 40]}}  0.2s
+extra_Y       {'z': 20, 'n_feasible': 218230, 'states': 54938, 'peak': 3016, 'schedule': {'E': [0, 10, 30], 'W': [10, 30, 40]}}  0.2s
+by50          {'z': 30, 'n_feasible': 1, 'states': 14056, 'peak': 1341, 'schedule': {'E': [0, 10, 40], 'W': [20, 30, 40]}}  0.1s
+by49          {'z': None, 'n_feasible': 0, 'states': 11669, 'peak': 1164}  0.0s
+third_train   {'z': None, 'n_feasible': 0, 'states': 69970, 'peak': 8186}  0.3s
+$PY dp.py  1.67s user 0.03s system 99% cpu 1.707 total

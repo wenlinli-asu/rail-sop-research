@@ -1,0 +1,21 @@
+one_train     inputs same  LP 0.0 / 0.0  IP 0.0 / 0  OK
+simultaneous  inputs same  LP 20.0 / 20.0  IP 20.0 / 20  OK
+offset5       inputs same  LP 20.0 / 20.0  IP 25.0 / 25  OK
+meet10        inputs same  LP 20.0 / 20.0  IP 30.0 / 30  OK
+offset20      inputs same  LP 20.0 / 20.0  IP 20.0 / 20  OK
+extra_X       inputs same  LP 20.0 / 20.0  IP 30.0 / 30  OK
+extra_Y       inputs same  LP 20.0 / 20.0  IP 20.0 / 20  OK
+fixed_starts  inputs same  LP 25.0 / 25.0  IP 30.0 / 30  OK
+T5_menu       inputs same  LP inf / None  IP inf / None  OK
+by50          inputs same  LP 30.0 / 30.0  IP 30.0 / 30  OK
+by49          inputs same  LP inf / None  IP inf / None  OK
+third_train   inputs same  LP inf / None  IP inf / None  OK
+mismatches: 0
+
+Phase 1's own solver-returned prices for meet10: [['XY', 22, 3.0], ['XY', 23, 1.0], ['XY', 24, 1.0], ['XY', 25, 1.0], ['XY', 26, 1.0], ['XY', 27, 1.0], ['XY', 28, 1.0], ['XY', 29, 1.0], ['YB', 27, 8.0], ['YB', 28, 1.0], ['YB', 29, 1.0]]
+  q(rho) at these prices: {0: 20.0, 0.5: 25.0, 1: 30.0, 2: 30.0, 3: 30.0, 4: 30.0, 5: 30.0, 6: 30.0, 8: 30.0, 10: 30.0}
+  reaches 30 at rho = 1.0 (documented hand prices: 1)
+
+upstream al_value(rho_code = 2 rho_paper) against the enumeration: 900 random selections, largest difference 2.13e-14
+shared-wait witness, upstream value at rho_code = 1: 25.0  at rho_code = 2: 30.0
+certificates written: 23 ; optima that also satisfy a 10-minute opposing arrival headway: 23

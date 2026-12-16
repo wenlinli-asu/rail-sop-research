@@ -1,0 +1,15 @@
+one_train     LP=0.0 Optimal rows=210 cols=5456
+simultaneous  LP=20.0 Optimal rows=270 cols=10912
+offset5       LP=20.0 Optimal rows=260 cols=8732
+meet10        LP=20.0 Optimal rows=250 cols=7227
+offset20      LP=20.0 Optimal rows=240 cols=5742
+extra_X       LP=20.0 Optimal rows=250 cols=7227
+extra_Y       LP=20.0 Optimal rows=250 cols=7227
+fixed_starts  LP=25.0 Optimal rows=240 cols=727
+T5_menu       LP=None Infeasible rows=123 cols=330
+by50          LP=30.0 Optimal rows=200 cols=2057
+by49          LP=None Infeasible rows=194 cols=1760
+third_train   LP=None Infeasible rows=250 cols=7513
+meet10 exact: primal 20  dual 20 {'E': Fraction(20, 1), 'W': Fraction(20, 1)}
+fixed_starts exact: primal 25  dual 25
+offset5 exact: primal 20  dual 20

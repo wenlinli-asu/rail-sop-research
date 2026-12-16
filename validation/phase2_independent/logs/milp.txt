@@ -1,0 +1,12 @@
+one_train     LP=0.0 MILP=0.0 bound=0.0 nodes=1 Optimal    CPLEX=0.0 size=337x93
+simultaneous  LP=20.0 MILP=20.0 bound=20.0 nodes=1 Optimal    CPLEX=20.0 size=482x186
+offset5       LP=20.0 MILP=25.0 bound=25.0 nodes=1 Optimal    CPLEX=25.0 size=462x171
+meet10        LP=20.0 MILP=30.0 bound=30.0 nodes=1 Optimal    CPLEX=30.0 size=442x156
+offset20      LP=20.0 MILP=20.0 bound=20.0 nodes=1 Optimal    CPLEX=20.0 size=412x126
+extra_X       LP=20.0 MILP=30.0 bound=30.0 nodes=1 Optimal    CPLEX=30.0 size=442x156
+extra_Y       LP=20.0 MILP=20.0 bound=20.0 nodes=1 Optimal    CPLEX=20.0 size=442x156
+fixed_starts  LP=25.0 MILP=30.0 bound=30.0 nodes=0 Optimal    CPLEX=30.0 size=432x106
+T5_menu       LP=None MILP=None bound=None nodes=0 Infeasible CPLEX=None size=670x68
+by50          LP=30.0 MILP=30.0 bound=30.0 nodes=0 Optimal    CPLEX=30.0 size=352x96
+by49          LP=None MILP=None bound=None nodes=0 Infeasible CPLEX=None size=343x90
+third_train   LP=None MILP=None bound=None nodes=0 Infeasible CPLEX=None size=497x189

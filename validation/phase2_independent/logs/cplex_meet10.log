@@ -1,0 +1,72 @@
+
+Welcome to IBM(R) ILOG(R) CPLEX(R) Interactive Optimizer 22.2.0.0
+  with Simplex, Mixed Integer & Barrier Optimizers
+5725-A06 5725-A29 5724-Y48 5724-Y49 5724-Y54 5724-Y55 5655-Y21
+Copyright IBM Corp. 1988, 2026.  All Rights Reserved.
+
+Type 'help' for a list of available commands.
+Type 'help' followed by a command name for more
+information on commands.
+
+CPLEX> Logfile 'cplex.log' closed.
+CPLEX> New value for default parallel thread count: 1
+CPLEX> Problem 'm.lp' read.
+Read time = 0.00 sec. (0.22 ticks)
+CPLEX> Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Threads                                 1
+Tried aggregator 1 time.
+MIP Presolve eliminated 242 rows and 58 columns.
+MIP Presolve modified 1836 coefficients.
+Reduced MIP has 164 rows, 98 columns, and 3023 nonzeros.
+Reduced MIP has 98 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (8.88 ticks)
+Found incumbent of value 50.000000 after 0.01 sec. (13.12 ticks)
+Probing fixed 27 vars, tightened 0 bounds.
+Probing changed sense of 2 constraints.
+Probing time = 0.00 sec. (2.78 ticks)
+Tried aggregator 2 times.
+MIP Presolve eliminated 100 rows and 46 columns.
+MIP Presolve modified 141 coefficients.
+Aggregator did 1 substitutions.
+Reduced MIP has 63 rows, 51 columns, and 695 nonzeros.
+Reduced MIP has 51 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (2.26 ticks)
+Probing time = 0.00 sec. (0.49 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+MIP Presolve eliminated 10 rows and 1 columns.
+MIP Presolve modified 1 coefficients.
+Reduced MIP has 53 rows, 50 columns, and 590 nonzeros.
+Reduced MIP has 50 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.71 ticks)
+Probing time = 0.00 sec. (0.39 ticks)
+Clique table members: 315.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 0.00 sec. (0.19 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                           50.0000        0.0000           100.00%
+      0     0       25.0000     8       50.0000       25.0000       12   50.00%
+*     0+    0                           30.0000       25.0000            16.67%
+      0     0        cutoff             30.0000                     12    0.00%
+Elapsed time = 0.01 sec. (20.77 ticks, tree = 0.01 MB, solutions = 2)
+
+Root node processing (before b&c):
+  Real time             =    0.01 sec. (20.78 ticks)
+Sequential b&c:
+  Real time             =    0.00 sec. (0.00 ticks)
+                          ------------
+Total (root+branch&cut) =    0.01 sec. (20.78 ticks)
+
+Solution pool: 2 solutions saved.
+
+MIP - Integer optimal solution:  Objective =  3.0000000000e+01
+Solution time =    0.01 sec.  Iterations = 12  Nodes = 0
+Deterministic time = 20.78 ticks  (1921.93 ticks/sec)
+
+CPLEX> MIP - Integer optimal solution:  Objective =  3.0000000000e+01
+CPLEX> 

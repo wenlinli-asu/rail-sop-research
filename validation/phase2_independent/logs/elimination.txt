@@ -1,0 +1,9 @@
+offset5      E 5456->519  W 3276->199  plain LP after deletion = 25.0   (IP 25)
+meet10       E 5456->309  W 1771->69  plain LP after deletion = 30.0   (IP 30)
+extra_X      E 5456->328  W 1771->88  plain LP after deletion = 30.0   (IP 30)
+fixed_starts E 496->2  W 231->2  plain LP after deletion = 30.0   (IP 30)
+longer horizons, meet10 data otherwise unchanged:
+  T=60: LP 20.0000 IP 30.0000 | paths E 5456->309 W 1771->69, LP after deletion 30.0000 | F1 23.3333 | general cliques 30.0000 exact 30 (2 cuts, 2 rounds)  [5s]
+  T=65: LP 20.0000 IP 30.0000 | paths E 8436->1184 W 3276->269, LP after deletion 30.0000 | F1 23.3333 | general cliques 30.0000 exact 30 (2 cuts, 2 rounds)  [9s]
+  T=70: LP 20.0000 IP 30.0000 | paths E 12341->2960 W 5456->867, LP after deletion 20.0000 | F1 23.3333 | general cliques 30.0000 exact 30 (18 cuts, 10 rounds)  [28s]
+  T=80: LP 20.0000 IP 30.0000 | paths E 23426->10460 W 12341->4410, LP after deletion 20.0000  [8s]

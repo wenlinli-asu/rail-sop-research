@@ -1,0 +1,52 @@
+MIP has 442 rows; 156 cols; 15332 nonzeros; 156 integer variables (156 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 2e+00]
+Presolving model
+442 rows, 156 cols, 15332 nonzeros 0s
+310 rows, 156 cols, 7373 nonzeros 0s
+183 rows, 115 cols, 3704 nonzeros 0s
+144 rows, 106 cols, 3475 nonzeros 0s
+116 rows, 87 cols, 2152 nonzeros 0s
+116 rows, 87 cols, 2152 nonzeros 0s
+Presolve reductions: rows 116(-326); columns 87(-69); nonzeros 2152(-13180) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   116 rows
+   87 cols (87 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   2152 nonzeros
+   Thread count: 8 available cores, 8 logical processors, using up to 8 workers across 8 threads.
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            30                 Large        0      0      0         0     0.1s
+         1       0         1 100.00%   30              30                 0.00%        0      0      0         8     0.1s
+
+Solving report
+  Status            Optimal
+  Primal bound      30
+  Dual bound        30
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0.06
+  Solution status   feasible
+                    30 (objective)
+  Timing            0.06
+                    0.05 (Presolve)
+                    0.01 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0
+  LP iterations     8
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)

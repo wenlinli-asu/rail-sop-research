@@ -1,0 +1,36 @@
+one_train     z_IP=0  feasible=5456  optimal=1  paths={'E': 5456}
+simultaneous  z_IP=20  feasible=20020  optimal=2  paths={'E': 5456, 'W': 5456}
+offset5       z_IP=25  feasible=7399  optimal=12  paths={'E': 5456, 'W': 3276}
+meet10        z_IP=30  feasible=5028  optimal=23  paths={'E': 5456, 'W': 1771}
+offset20      z_IP=20  feasible=5005  optimal=1  paths={'E': 5456, 'W': 286}
+extra_X       z_IP=30  feasible=5457  optimal=23  paths={'E': 5456, 'W': 1771}
+extra_Y       z_IP=20  feasible=218230  optimal=1  paths={'E': 5456, 'W': 1771}
+fixed_starts  z_IP=30  feasible=2  optimal=2  paths={'E': 496, 'W': 231}
+T5_menu       z_IP=None  feasible=0  optimal=0  paths={'E': 175, 'W': 155}
+by50          z_IP=30  feasible=1  optimal=1  paths={'E': 1771, 'W': 286}
+by49          z_IP=None  feasible=0  optimal=0  paths={'E': 1540, 'W': 220}
+third_train   z_IP=None  feasible=0  optimal=None  paths={'E': 5456, 'W': 1771, 'E2': 286}
+meet10 optima:
+  E [0, 10, 40] W [20, 30, 40]
+  E [0, 20, 30] W [10, 40, 50]
+  E [0, 40, 50] W [10, 20, 30]
+  E [1, 20, 30] W [10, 40, 50]
+  E [1, 40, 50] W [10, 20, 30]
+  E [2, 20, 30] W [10, 40, 50]
+  E [2, 40, 50] W [10, 20, 30]
+  E [3, 20, 30] W [10, 40, 50]
+  E [3, 40, 50] W [10, 20, 30]
+  E [4, 20, 30] W [10, 40, 50]
+  E [4, 40, 50] W [10, 20, 30]
+  E [5, 20, 30] W [10, 40, 50]
+  E [5, 40, 50] W [10, 20, 30]
+  E [6, 20, 30] W [10, 40, 50]
+  E [6, 40, 50] W [10, 20, 30]
+  E [7, 20, 30] W [10, 40, 50]
+  E [7, 40, 50] W [10, 20, 30]
+  E [8, 20, 30] W [10, 40, 50]
+  E [8, 40, 50] W [10, 20, 30]
+  E [9, 20, 30] W [10, 40, 50]
+  E [9, 40, 50] W [10, 20, 30]
+  E [10, 20, 30] W [10, 40, 50]
+  E [10, 40, 50] W [10, 20, 30]

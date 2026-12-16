@@ -1,0 +1,37 @@
+pairs 9662576  rows 250  feasible 5028
+distinct lines (A,B): 828  contains (20,10): True  (30,0): True
+min A = 20 ; min over lines of A+B = 30 -> q = 20+10min(rho,1) exactly
+  rho 0  q 20  float check 20.0
+  rho 1/10  q 21  float check 20.999999999999996
+  rho 1/2  q 25  float check 25.0
+  rho 9/10  q 29  float check 29.0
+  rho 1  q 30  float check 30.0
+  rho 11/10  q 30  float check 30.0
+  rho 2  q 30  float check 30.0
+  rho 10  q 30  float check 30.0
+  minimisers at rho=0.5: value 25.0000 feasible 0 infeasible 90
+  minimisers at rho=0.999: value 29.9900 feasible 0 infeasible 90
+    violated-minute counts among them: [10]
+  minimisers at rho=1.0: value 30.0000 feasible 23 infeasible 672
+  minimisers at rho=1.001: value 30.0000 feasible 23 infeasible 0
+rays of the optimal dual face (row pairs): [('XY@20', 'XY@40'), ('XY@21', 'XY@41'), ('XY@22', 'XY@42'), ('XY@23', 'XY@43'), ('XY@24', 'XY@44'), ('XY@25', 'XY@45'), ('XY@26', 'XY@46'), ('XY@27', 'XY@47'), ('XY@28', 'XY@48'), ('XY@29', 'XY@49')]
+rows that can carry a positive price in an LP-optimal dual (max price, box 40.0): 60
+   ('sec', 'XY') [(20, 40.0), (21, 40.0), (22, 40.0), (23, 40.0), (24, 40.0), (25, 40.0), (26, 40.0), (27, 40.0), (28, 40.0), (29, 40.0), (30, 1.0), (31, 2.0), (32, 3.0), (33, 4.0), (34, 5.0), (35, 6.0), (36, 7.0), (37, 8.0), (38, 9.0), (39, 10.0), (40, 40.0), (41, 40.0), (42, 40.0), (43, 40.0), (44, 40.0), (45, 40.0), (46, 40.0), (47, 40.0), (48, 40.0), (49, 39.0)]
+   ('sec', 'YB') [(20, 2.0), (21, 4.0), (22, 6.0), (23, 8.0), (24, 10.0), (25, 12.0), (26, 14.0), (27, 16.0), (28, 18.0), (29, 20.0), (30, 1.0), (31, 2.0), (32, 3.0), (33, 4.0), (34, 5.0), (35, 6.0), (36, 7.0), (37, 8.0), (38, 9.0), (39, 10.0), (40, 1.0), (41, 2.0), (42, 3.0), (43, 4.0), (44, 5.0), (45, 6.0), (46, 7.0), (47, 8.0), (48, 9.0), (49, 10.0)]
+distinct optimal duals sampled (each re-verified L = 20 on all pairs): 300
+  rho=  0.1: documented 21.0000 | other optimal duals: worst found 20.1000 median 20.4000 best 21.0000
+  rho= 0.25: documented 22.5000 | other optimal duals: worst found 20.2500 median 21.0000 best 22.5000
+  rho=  0.5: documented 25.0000 | other optimal duals: worst found 20.5000 median 22.0000 best 25.0000
+  rho=  1.0: documented 30.0000 | other optimal duals: worst found 21.0000 median 24.0000 best 30.0000
+  rho=  2.0: documented 30.0000 | other optimal duals: worst found 22.0000 median 26.0000 best 30.0000
+  rho=  3.0: documented 30.0000 | other optimal duals: worst found 23.0000 median 27.0000 best 30.0000
+  rho=  5.0: documented 30.0000 | other optimal duals: worst found 25.0000 median 30.0000 best 30.0000
+  rho=  9.0: documented 30.0000 | other optimal duals: worst found 29.0000 median 30.0000 best 30.0000
+  rho= 10.0: documented 30.0000 | other optimal duals: worst found 30.0000 median 30.0000 best 30.0000
+worst dual found at rho=1: {'XY@24': 40.0, 'XY@26': 40.0, 'XY@28': 4.0, 'XY@29': 1.0, 'XY@30': 1.0, 'XY@38': 8.0, 'XY@39': 1.0, 'XY@42': 35.0, 'XY@46': 40.0, 'YB@20': 1.0, 'YB@26': 6.0, 'YB@28': 2.0, 'YB@29': 1.0, 'YB@39': 10.0}
+  its q: {0: 20.0, 1: 21.0, 2: 22.0, 5: 25.0, 9: 29.0, 9.9: 29.9, 10: 30.0}
+all prices mu >= 0, not only LP-optimal ones (cutting planes; [best value found, upper bound]):
+  rho=0.1: [22.0000, 22.0000] iterations 174  L at that price 17.0000  documented 21.0000
+  rho=0.25: [25.0000, 25.0000] iterations 181  L at that price 12.5000  documented 22.5000
+  rho=0.5: [30.0000, 30.0000] iterations 83  L at that price 5.5000  documented 25.0000
+  rho=0.75: [30.0000, 30.0000] iterations 54  L at that price 7.2500  documented 27.5000

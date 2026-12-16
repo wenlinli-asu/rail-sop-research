@@ -1,0 +1,45 @@
+(a) d sweep at T=60 and T=90: LP / IP, Phase 1 model
+  d= 0  T=60: 20 / 20   T=90: 20 / 20
+  d= 1  T=60: 20 / 21   T=90: 20 / 21
+  d= 2  T=60: 20 / 22   T=90: 20 / 22
+  d= 3  T=60: 20 / 23   T=90: 20 / 23
+  d= 4  T=60: 20 / 24   T=90: 20 / 24
+  d= 5  T=60: 20 / 25   T=90: 20 / 25
+  d= 6  T=60: 20 / 26   T=90: 20 / 26
+  d= 7  T=60: 20 / 27   T=90: 20 / 27
+  d= 8  T=60: 20 / 28   T=90: 20 / 28
+  d= 9  T=60: 20 / 29   T=90: 20 / 29
+  d=10  T=60: 20 / 30   T=90: 20 / 30
+  d=11  T=60: 29 / 29   T=90: 20 / 29
+  d=12  T=60: 28 / 28   T=90: 20 / 28
+  d=13  T=60: 27 / 27   T=90: 20 / 27
+  d=14  T=60: 26 / 26   T=90: 20 / 26
+  d=15  T=60: 25 / 25   T=90: 20 / 25
+  d=16  T=60: 24 / 24   T=90: 20 / 24
+  d=17  T=60: 23 / 23   T=90: 20 / 23
+  d=18  T=60: 22 / 22   T=90: 20 / 22
+  d=19  T=60: 21 / 21   T=90: 20 / 21
+  d=20  T=60: 20 / 20   T=90: 20 / 20
+  d=21  T=60: 21 / 21   T=90: 19 / 19
+  d=22  T=60: 22 / 22   T=90: 18 / 18
+  d=23  T=60: 23 / 23   T=90: 17 / 17
+  d=24  T=60: 24 / 24   T=90: 16 / 16
+  d=25  T=60: 25 / 25   T=90: 15 / 15
+  d=26  T=60: 26 / 26   T=90: 14 / 14
+  d=27  T=60: 27 / 27   T=90: 13 / 13
+  d=28  T=60: 28 / 28   T=90: 12 / 12
+  d=29  T=60: 29 / 29   T=90: 11 / 11
+  d=30  T=60: 30 / 30   T=90: 10 / 10
+(b) same instance on a coarser grid of D minutes, prices 10 on the slots that contain minute 29 (one row per slot)
+  D= 1: L(mu)=20  IP=30  exact threshold rho=1  q(0.5)=25
+  D= 2: L(mu)=20  IP=30  exact threshold rho=2  q(0.5)=45/2
+  D= 5: L(mu)=20  IP=30  exact threshold rho=5  q(0.5)=21
+  D=10: L(mu)=20  IP=30  exact threshold rho=10  q(0.5)=41/2
+(c) T5 rebuilt: A-X-B, run 5, protection 1, ready u1=0 u2=3 d1=1 d2=6, delay 0..12 by 2, dwell 0..8 by 2, two places at X
+  paths 140 rows 96 LP 22 IP 22 feasible 560 optimal 1
+  documented prices give L = 22
+(d) one track at each station (no meet possible at X or Y)
+  T=60: IP None optima 0 []
+  T=65: IP None optima 0 []
+  T=70: IP 30 optima 1 [([0, 10, 20], [40, 50, 60])]
+  one waiting place, T=70: IP 30 optima 24 ; E first with no meet at X or Y is among them: True

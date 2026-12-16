@@ -1,0 +1,101 @@
+group,case,LP,IP,gap
+A,"places 1, g=0",20.0,30.0,10.0
+A,"places 1, g=1",20.0,30.0,10.0
+A,"places 1, g=2",20.0,30.0,10.0
+A,"places 1, g=5",20.0,30.0,10.0
+A,"places 1, g=9",20.0,30.0,10.0
+A,"places 1, g=10",20.0,30.0,10.0
+A,"places 1, g=12",20.0,30.0,10.0
+A,"places 1, g=15",20.0,30.0,10.0
+A,"places 1, g=20",20.0,30.0,10.0
+B,"no place limit, g=0",20.0,20.0,0.0
+B,"no place limit, g=1",20.0,21.0,1.0
+B,"no place limit, g=2",20.0,22.0,2.0
+B,"no place limit, g=5",20.0,25.0,5.0
+B,"no place limit, g=9",20.0,29.0,9.0
+B,"no place limit, g=10",20.0,30.0,10.0
+B,"no place limit, g=12",20.0,30.0,10.0
+B,"no place limit, g=15",20.0,30.0,10.0
+B,"no place limit, g=20",20.0,30.0,10.0
+C,"places 1, g_arr=g_dep=1",20.0,30.0,10.0
+C,"no place limit, g_arr=g_dep=1",20.0,21.0,1.0
+C,"places 1, g_arr=g_dep=5",20.0,30.0,10.0
+C,"no place limit, g_arr=g_dep=5",20.0,25.0,5.0
+C,"places 1, g_arr=g_dep=10",20.0,30.0,10.0
+C,"no place limit, g_arr=g_dep=10",20.0,30.0,10.0
+C,"places 1, Type II only, g_dep=1",20.0,30.0,10.0
+C,"no place limit, Type II only, g_dep=1",20.0,21.0,1.0
+C,"places 1, Type II only, g_dep=5",20.0,30.0,10.0
+C,"no place limit, Type II only, g_dep=5",20.0,25.0,5.0
+C,"places 1, Type II only, g_dep=10",20.0,30.0,10.0
+C,"no place limit, Type II only, g_dep=10",20.0,30.0,10.0
+D,"1 track(s) in all at X and Y, either may hold a train, g=0",20.0,,
+D,"1 track(s) in all at X and Y, either may hold a train, g=10",20.0,,
+D,"2 track(s) in all at X and Y, either may hold a train, g=0",20.0,20,0.0
+D,"2 track(s) in all at X and Y, either may hold a train, g=10",20.0,30,10.0
+E,"places 1, g=0, h=0",0.0,0.0,0.0
+E,"no place limit, g=h=0",0.0,0.0,0.0
+E,"places 1, g=0, h=1",3.0,3.0,0.0
+E,"no place limit, g=h=1",3.0,3.0,0.0
+E,"places 1, g=0, h=2",6.0,6.0,0.0
+E,"no place limit, g=h=2",6.0,6.0,0.0
+E,"places 1, g=0, h=5",12.5,15.0,2.5
+E,"no place limit, g=h=5",15.0,15.0,0.0
+E,"places 1, g=0, h=8",17.0,24.0,7.0
+E,"no place limit, g=h=8",18.0,24.0,6.0
+E,"places 1, g=0, h=10",20.0,30.0,10.0
+E,"no place limit, g=h=10",20.0,30.0,10.0
+F,"places 1, h=2, g=3",7.0,8.0,1.0
+F,"no place limit, h=2, g=3",7.0,8.0,1.0
+G1,"places 1, g=0, d=0",20.0,20.0,0.0
+G2,"no place limit, g=10, d=0",20.0,20.0,0.0
+G1,"places 1, g=0, d=1",20.0,21.0,1.0
+G2,"no place limit, g=10, d=1",20.0,21.0,1.0
+G1,"places 1, g=0, d=2",20.0,22.0,2.0
+G2,"no place limit, g=10, d=2",20.0,22.0,2.0
+G1,"places 1, g=0, d=3",20.0,23.0,3.0
+G2,"no place limit, g=10, d=3",20.0,23.0,3.0
+G1,"places 1, g=0, d=4",20.0,24.0,4.0
+G2,"no place limit, g=10, d=4",20.0,24.0,4.0
+G1,"places 1, g=0, d=5",20.0,25.0,5.0
+G2,"no place limit, g=10, d=5",20.0,25.0,5.0
+G1,"places 1, g=0, d=6",20.0,26.0,6.0
+G2,"no place limit, g=10, d=6",20.0,26.0,6.0
+G1,"places 1, g=0, d=7",20.0,27.0,7.0
+G2,"no place limit, g=10, d=7",20.0,27.0,7.0
+G1,"places 1, g=0, d=8",20.0,28.0,8.0
+G2,"no place limit, g=10, d=8",20.0,28.0,8.0
+G1,"places 1, g=0, d=9",20.0,29.0,9.0
+G2,"no place limit, g=10, d=9",20.0,29.0,9.0
+G1,"places 1, g=0, d=10",20.0,30.0,10.0
+G2,"no place limit, g=10, d=10",20.0,30.0,10.0
+G1,"places 1, g=0, d=11",29.0,29.0,0.0
+G2,"no place limit, g=10, d=11",29.0,29.0,0.0
+G1,"places 1, g=0, d=12",28.0,28.0,0.0
+G2,"no place limit, g=10, d=12",28.0,28.0,0.0
+G1,"places 1, g=0, d=13",27.0,27.0,0.0
+G2,"no place limit, g=10, d=13",27.0,27.0,0.0
+G1,"places 1, g=0, d=14",26.0,26.0,0.0
+G2,"no place limit, g=10, d=14",26.0,26.0,0.0
+G1,"places 1, g=0, d=15",25.0,25.0,0.0
+G2,"no place limit, g=10, d=15",25.0,25.0,0.0
+G1,"places 1, g=0, d=16",24.0,24.0,0.0
+G2,"no place limit, g=10, d=16",24.0,24.0,0.0
+G1,"places 1, g=0, d=17",23.0,23.0,0.0
+G2,"no place limit, g=10, d=17",23.0,23.0,0.0
+G1,"places 1, g=0, d=18",22.0,22.0,0.0
+G2,"no place limit, g=10, d=18",22.0,22.0,0.0
+G1,"places 1, g=0, d=19",21.0,21.0,0.0
+G2,"no place limit, g=10, d=19",21.0,21.0,0.0
+G1,"places 1, g=0, d=20",20.0,20.0,0.0
+G2,"no place limit, g=10, d=20",20.0,20.0,0.0
+H,"places 1, g=0, T=50",30.0,30.0,0.0
+H,"no place limit, g=10, T=50",30.0,30.0,0.0
+H,"places 1, g=0, T=60",20.0,30.0,10.0
+H,"no place limit, g=10, T=60",20.0,30.0,10.0
+H,"places 1, g=0, T=70",20.0,30.0,10.0
+H,"no place limit, g=10, T=70",20.0,30.0,10.0
+H,"places 1, g=0, T=90",20.0,30.0,10.0
+H,"no place limit, g=10, T=90",20.0,30.0,10.0
+H,"places 1, g=0, T=120",20.0,30.0,10.0
+H,"no place limit, g=10, T=120",20.0,30.0,10.0
