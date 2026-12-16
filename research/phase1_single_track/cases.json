@@ -1,0 +1,23 @@
+{
+  "route_east": ["AX", "XY", "YB"],
+  "run": 10, "clearance": 10,
+  "defaults": {
+    "ready": {"E": 0, "W": 10},
+    "waiting_places": {"X": 1, "Y": 1},
+    "horizon": 60, "step": 1, "max_departure_delay": null, "max_dwell": null
+  },
+  "cases": {
+    "one_train": {"ready": {"E": 0}},
+    "simultaneous": {"ready": {"E": 0, "W": 0}},
+    "offset5": {"ready": {"E": 0, "W": 5}},
+    "meet10": {},
+    "offset20": {"ready": {"E": 0, "W": 20}},
+    "extra_X": {"waiting_places": {"X": 2, "Y": 1}},
+    "extra_Y": {"waiting_places": {"X": 1, "Y": 2}},
+    "fixed_starts": {"max_departure_delay": 0},
+    "T5_menu": {"step": 2, "max_departure_delay": 12, "max_dwell": 8},
+    "by50": {"horizon": 50},
+    "by49": {"horizon": 49},
+    "third_train": {"ready": {"E": 0, "W": 10, "E2": 20}}
+  }
+}

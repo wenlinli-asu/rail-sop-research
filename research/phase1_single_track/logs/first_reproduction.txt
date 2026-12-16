@@ -1,0 +1,6 @@
+Single-track line (3 stations, 4 trains) 140 96
+22.0 [('u1:delay0:dwell2', np.float64(1.0)), ('u2:delay10:dwell2', np.float64(1.0)), ('d1:delay0:dwell0', np.float64(1.0)), ('d2:delay8:dwell0', np.float64(1.0))]
+[(('H', ('XB', 12)), np.float64(4.0)), (('H', ('XB', 16)), np.float64(4.0)), (('H', ('XB', 9)), np.float64(2.0)), (('H', ('XB', 18)), np.float64(2.0)), (('H', ('XB', 6)), np.float64(6.0)), (('H', ('XB', 10)), np.float64(6.0))]
+(np.float64(22.0), (0, 35, 70, 105))
+22.0 ['u1:delay0:dwell2', 'u2:delay10:dwell2', 'd1:delay0:dwell0', 'd2:delay8:dwell0'] {'nodes': 37803, 'timed_out': False} True
+[('u1', np.float64(14.0)), ('u2', np.float64(12.0)), ('d1', np.float64(6.0)), ('d2', np.float64(14.0))]

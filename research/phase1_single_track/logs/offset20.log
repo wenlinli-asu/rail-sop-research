@@ -1,0 +1,49 @@
+MIP has 242 rows; 5742 cols; 433532 nonzeros; 5742 integer variables (5742 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+242 rows, 5742 cols, 433532 nonzeros 0s
+130 rows, 1012 cols, 42196 nonzeros 0s
+22 rows, 791 cols, 10571 nonzeros 0s
+22 rows, 96 cols, 936 nonzeros 0s
+22 rows, 77 cols, 627 nonzeros 0s
+21 rows, 22 cols, 186 nonzeros 0s
+Presolve reductions: rows 21(-221); columns 22(-5720); nonzeros 186(-433346) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   21 rows
+   22 cols (22 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   186 nonzeros
+   Thread count: 8 available cores, 8 logical processors, using up to 1 workers across 1 threads.
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0 100.00%   -inf            20                 Large        0      0      0         0     0.4s
+         1       0         1 100.00%   20              20                 0.00%        0      0      0         0     0.4s
+
+Solving report
+  Status            Optimal
+  Primal bound      20
+  Dual bound        20
+  Gap               0%
+  P-D integral      0.37
+  Solution status   feasible
+                    20 (objective)
+  Timing            0.37
+                    0.37 (Presolve)
+                    0.00 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0
+  LP iterations     0

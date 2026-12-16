@@ -1,0 +1,14 @@
+T5 LP = LR 22 integer 22
+one_train LP = LR 0 integer 0
+simultaneous LP = LR 20 integer 20
+offset5 LP = LR 20 integer 25
+meet10 LP = LR 20 integer 30
+  hand certificates verified on 7227 individual paths
+offset20 LP = LR 20 integer 20
+extra_X LP = LR 20 integer 30
+extra_Y LP = LR 20 integer 20
+fixed_starts LP = LR 25 integer 30
+T5_menu LP infeasibility certified
+by50 LP = LR 30 integer 30
+by49 LP infeasibility certified
+third_train LP infeasibility certified

@@ -1,0 +1,14 @@
+3.12.4 2.5.5 1.18.1 1.16.1 PYTHONHASHSEED 0
+T5 140 96 Optimal 22.0 22.0 Optimal 22.0 None 0.0
+one_train 5456 210 Optimal 0.0 0.0 Optimal 0.0 0.0 0.0
+simultaneous 10912 270 Optimal 20.0 20.0 Optimal 20.0 20.0 0.0
+offset5 8732 260 Optimal 20.0 20.0 Optimal 25.0 25.0 5.0
+meet10 7227 250 Optimal 20.0 20.0 Optimal 30.0 30.0 10.0
+offset20 5742 240 Optimal 20.0 20.0 Optimal 20.0 20.0 0.0
+extra_X 7227 250 Optimal 20.0 20.0 Optimal 30.0 30.0 10.0
+extra_Y 7227 250 Optimal 20.0 20.0 Optimal 20.0 20.0 0.0
+fixed_starts 727 240 Optimal 25.0 25.0 Optimal 30.0 30.0 5.0
+T5_menu 330 246 Infeasible None None Infeasible by LP None None None
+by50 2057 200 Optimal 30.0 30.0 Optimal 30.0 30.0 0.0
+by49 1760 194 Infeasible None None Infeasible by LP None None None
+third_train 7513 250 Infeasible None None Infeasible by LP None None None
