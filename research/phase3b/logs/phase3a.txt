@@ -1,0 +1,9 @@
+All LP columns, dual cliques, support cliques, rank and wheel verified
+Integer schedules and recorded counts verified
+Both children of the first-entry split have LP = IP = 100 minutes
+Joint multiplier envelope certificates verified
+LP fixed-price values verified
+balanced fixed-price values verified
+zero fixed-price values verified
+uniform fixed-price values verified
+Fixed LP-optimal multiplier envelopes verified

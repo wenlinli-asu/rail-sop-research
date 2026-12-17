@@ -1,0 +1,6 @@
+clique 18 421 9.166666666666664 new 0 holes/wheels 0 0
+one 18 422 9.166666666666666 new 0 holes/wheels 0 0
+holes 18 422 9.166666666666666 new 0 holes/wheels 88 0
+wheels 18 422 9.166666666666666 new 3 holes/wheels 88 104
+wheels 19 425 9.166666666666664 new 0 holes/wheels 121 149
+rank 19 423 9.166666666666668 new 0 holes/wheels 0 0

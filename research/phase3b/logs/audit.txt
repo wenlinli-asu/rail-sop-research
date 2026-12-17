@@ -1,0 +1,21 @@
+All LP columns, dual cliques, support cliques, rank and wheel verified
+Integer schedules and recorded counts verified
+Both children of the first-entry split have LP = IP = 100 minutes
+Joint multiplier envelope certificates verified
+LP fixed-price values verified
+balanced fixed-price values verified
+zero fixed-price values verified
+uniform fixed-price values verified
+Fixed LP-optimal multiplier envelopes verified
+clique 18 positive columns, exact primal = dual = 55/6
+one 18 positive columns, exact primal = dual = 55/6
+holes 18 positive columns, exact primal = dual = 55/6
+wheels 19 positive columns, exact primal = dual = 55/6
+rank 19 positive columns, exact primal = dual = 55/6
+independent temporal augmented DP 0 8
+independent temporal augmented DP 1/2 19/2
+independent temporal augmented DP 1 10
+window sampling OK, minutes per row 10
+window sampling OK, minutes per row 5
+window sampling OK, minutes per row 2
+window sampling OK, minutes per row 1
