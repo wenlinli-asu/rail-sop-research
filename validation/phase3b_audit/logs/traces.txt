@@ -1,0 +1,2 @@
+traces 62 | dual bounds recomputed over full branch domains 102 | cuts proved valid 4696 | pruned leaves 76 | of which closed by the root SOP or split bound rather than an LP dual 20 | failures 0
+grid projection: fine paths 46963 with a wrong rounded path, average cost or sampled occupancy: 0

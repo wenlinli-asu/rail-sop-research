@@ -1,0 +1,52 @@
+uniform p=0.5+documented   enumeration    9.5000  DP    9.5000  OK   minimisers 68 of which infeasible 66
+uniform p=1/4              enumeration    5.0000  DP    5.0000  OK   minimisers 6 of which infeasible 6
+uniform p=1/2              enumeration    8.0000  DP    8.0000  OK   minimisers 30 of which infeasible 30
+uniform p=3/4              enumeration    9.0000  DP    9.0000  OK   minimisers 8 of which infeasible 8
+uniform p=1                enumeration   10.0000  DP   10.0000  OK   minimisers 36 of which infeasible 12
+uniform p=5/4              enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+uniform p=2                enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+uniform p=3                enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+random 0 p=1/2             enumeration -108.2500  DP -108.2500  OK   minimisers 2 of which infeasible 2
+random 1 p=2               enumeration   -1.0000  DP   -1.0000  OK   minimisers 3 of which infeasible 2
+random 2 p=0               enumeration  -27.0000  DP  -27.0000  OK   minimisers 1 of which infeasible 1
+random 3 p=3/4             enumeration  -24.5000  DP  -24.5000  OK   minimisers 2 of which infeasible 0
+random 4 p=3               enumeration  -45.5000  DP  -45.5000  OK   minimisers 2 of which infeasible 0
+random 5 p=11/4            enumeration  -28.7500  DP  -28.7500  OK   minimisers 2 of which infeasible 0
+random 6 p=1               enumeration    5.2500  DP    5.2500  OK   minimisers 4 of which infeasible 1
+random 7 p=0               enumeration -119.5000  DP -119.5000  OK   minimisers 1 of which infeasible 1
+random 8 p=3               enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+random 9 p=3/2             enumeration  -14.2500  DP  -14.2500  OK   minimisers 2 of which infeasible 0
+random 10 p=5/2            enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+random 11 p=1              enumeration  -25.2500  DP  -25.2500  OK   minimisers 1 of which infeasible 1
+random 12 p=0              enumeration  -47.2500  DP  -47.2500  OK   minimisers 1 of which infeasible 1
+random 13 p=5/4            enumeration  -77.0000  DP  -77.0000  OK   minimisers 1 of which infeasible 1
+random 14 p=0              enumeration  -69.0000  DP  -69.0000  OK   minimisers 2 of which infeasible 2
+random 15 p=1/4            enumeration -120.7500  DP -120.7500  OK   minimisers 12 of which infeasible 12
+random 16 p=3/2            enumeration    6.5000  DP    6.5000  OK   minimisers 2 of which infeasible 2
+random 17 p=11/4           enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+random 18 p=9/4            enumeration  -79.7500  DP  -79.7500  OK   minimisers 1 of which infeasible 1
+random 19 p=7/4            enumeration    9.2500  DP    9.2500  OK   minimisers 2 of which infeasible 0
+random 20 p=7/4            enumeration  -59.7500  DP  -59.7500  OK   minimisers 4 of which infeasible 4
+random 21 p=11/4           enumeration   10.0000  DP   10.0000  OK   minimisers 24 of which infeasible 0
+random 22 p=5/2            enumeration  -32.7500  DP  -32.7500  OK   minimisers 1 of which infeasible 1
+random 23 p=3              enumeration    7.5000  DP    7.5000  OK   minimisers 1 of which infeasible 0
+random 24 p=5/4            enumeration    6.5000  DP    6.5000  OK   minimisers 1 of which infeasible 1
+random 25 p=3/4            enumeration  -35.0000  DP  -35.0000  OK   minimisers 1 of which infeasible 1
+random 26 p=11/4           enumeration   -0.7500  DP   -0.7500  OK   minimisers 1 of which infeasible 0
+random 27 p=2              enumeration   -5.7500  DP   -5.7500  OK   minimisers 1 of which infeasible 0
+random 28 p=0              enumeration  -17.0000  DP  -17.0000  OK   minimisers 1 of which infeasible 1
+random 29 p=5/4            enumeration  -66.5000  DP  -66.5000  OK   minimisers 1 of which infeasible 1
+mismatches 0 of 38; vectors with some price below p: 25; selections 365904000, feasible 390898, IP 10  [12s]
+
+relaxed DP against the exact minimum, uniform prices mu = p
+  n=2 (LP 2, IP 3): p=0: -1 <= 0; p=1: 3 <= 3; p=2: 3 <= 3; p=3: 3 <= 3; p=4: 3 <= 3   last exact DP 0.00s
+  n=4 (LP 8, IP 10): p=0: -6 <= 0; p=1: 6 <= 10; p=2: 10 <= 10; p=3: 10 <= 10; p=4: 10 <= 10; p=5: 10 <= 10; p=6: 10 <= 10; p=7: 10 <= 10; p=8: 10 <= 10   last exact DP 0.00s
+  n=6 (LP 18, IP 21): p=0: -15 <= 0; p=1: 9 <= 19; p=2: 17 <= 21; p=3: 21 <= 21; p=4: 21 <= 21; p=5: 21 <= 21; p=6: 21 <= 21; p=7: 21 <= 21; p=8: 21 <= 21; p=9: 21 <= 21; p=10: 21 <= 21; p=11: 21 <= 21; p=12: 21 <= 21   last exact DP 0.01s
+smallest integer p at which the relaxed DP reaches the IP: {2: 1, 4: 2, 6: 3, 8: 4, 12: 6, 16: 8, 24: 12}
+its two parts at p=n-1, after subtracting K (no first-entry split = second part without the 2p charge):
+  n= 2: no entry at slot 1 3, entry at slot 1 1 (+2p = 3); LP 2, IP 3
+  n= 4: no entry at slot 1 10, entry at slot 1 6 (+2p = 12); LP 8, IP 10
+  n= 6: no entry at slot 1 21, entry at slot 1 15 (+2p = 25); LP 18, IP 21
+  n= 8: no entry at slot 1 36, entry at slot 1 28 (+2p = 42); LP 32, IP 36
+  n=12: no entry at slot 1 78, entry at slot 1 66 (+2p = 88); LP 72, IP 78
+  n=16: no entry at slot 1 136, entry at slot 1 120 (+2p = 150); LP 128, IP 136

@@ -1,0 +1,8 @@
+exact SOP minimum on B2, minutes; uniform mu = p = 1, then LP-optimal prices plus one with p = 1
+  grid 10 min, uniform: bound 100.0000, value 100.0000, Optimal [0.3s]
+  grid 10 min, LP prices: bound 80.0000, value 80.0000, Optimal [0.1s]
+    cross-check by dynamic program: uniform 100, LP prices 80.0000
+  grid 5 min, uniform: bound 100.0000, value 100.0000, Optimal [1.4s]
+  grid 5 min, LP prices: bound 80.0000, value 80.0000, Optimal [0.2s]
+  grid 2 min, uniform: bound 100.0000, value 100.0000, Optimal [8.8s]
+  grid 2 min, LP prices: bound 84.0000, value 84.0000, Optimal [3.0s]

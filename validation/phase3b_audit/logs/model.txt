@@ -1,0 +1,23 @@
+1. same problem
+  n=2: 91 Phase 3B paths, costs and rows identical to the independent generator: True
+  n=4: 589 Phase 3B paths, costs and rows identical to the independent generator: True
+  n=6: 2050 Phase 3B paths, costs and rows identical to the independent generator: True
+  feasible plans by path rows / by labelled DP transitions: n=2 526 / 526;  n=4 390898 (enum4) / 390898
+  compact MILP against path rows on 450 fixed plans (150 feasible, 150 infeasible, 150 broken in one row only): disagreements 0
+2. family theorem, even n
+  n= 2: LP 2 (formula 2); IP formula 3; compact MILP 3.0, labelled DP 3, own B&P without incumbent 3 (optimal); initial convoy cost 3
+  n= 4: LP 8 (formula 8); IP formula 10; compact MILP 10.0, labelled DP 10, own B&P without incumbent 10 (optimal); initial convoy cost 10
+  n= 6: LP 18 (formula 18); IP formula 21; compact MILP 21.0, labelled DP 21, own B&P without incumbent 21 (optimal); initial convoy cost 21
+  n= 8: LP 32 (formula 32); IP formula 36; compact MILP 36.0, labelled DP None, own B&P without incumbent 36 (optimal); initial convoy cost 36
+  n=12: LP 72 (formula 72); IP formula 78; compact MILP None, labelled DP None, own B&P without incumbent 78 (optimal); initial convoy cost 78
+  n=16: LP 128 (formula 128); IP formula 136; compact MILP None, labelled DP None, own B&P without incumbent 136 (optimal); initial convoy cost 136
+  LP bound n^2/2, integer bound n(n+1)/2 through the first-entry split, and convoy cost re-checked path by path for n = 2, 4, ..., 40: True
+3. strengthened B2 bound
+  clique: primal 55/6, dual 55/6, smallest reduced cost 0, heaviest support clique 1, odd cycles 94, largest odd-cycle or wheel violation 1/6
+  wheels: primal 55/6, dual 55/6, smallest reduced cost 0, heaviest support clique 1, odd cycles 121, largest odd-cycle or wheel violation 0
+4. ceiling on optimised SOP prices, B2
+  A: cost 8, sum l(l-1) = 2
+  B: cost 8, sum l(l-1) = 4
+  C: cost 10, sum l(l-1) = 0
+  largest average row load of the pair: 1
+  largest average row load of the pair: 1
