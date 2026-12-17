@@ -1,0 +1,9 @@
+breakpoint 0 8 [0, 220, 340, 505] last-pair evaluations 13860
+breakpoint 1/2 19/2 [0, 220, 364, 569] last-pair evaluations 14012
+breakpoint 1 10 [0, 220, 364, 569] last-pair evaluations 14226
+universal upper line (8, 3) [[0, 220, 470, 579], [34, 320, 340, 505]]
+universal upper line (9, 1) [[0, 220, 470, 579], [40, 330, 340, 505]]
+LP threshold 2 values ['8', '33/4', '17/2', '35/4', '9', '10']
+balanced threshold 1 values ['8', '17/2', '9', '19/2', '10', '10']
+zero threshold 2 values ['0', '5/2', '5', '13/2', '8', '10']
+uniform threshold 1 values ['-25', '-55/4', '-9/2', '11/4', '10', '10']

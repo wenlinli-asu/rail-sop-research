@@ -1,0 +1,10 @@
+{
+  "name": "B2",
+  "eastbound": ["A","X","Y","B"],
+  "ready_min": {"E1":0,"E2":20,"W1":10,"W2":30},
+  "horizon_min":120,
+  "run_min":10,
+  "post_exit_min":10,
+  "arrival_gap_min":10,
+  "step_min":10
+}
